@@ -6,7 +6,7 @@
 [![GitHub License](https://img.shields.io/github/license/25l188-code/Trustroute-orchestrator?color=blue)](LICENSE)
 [![Deployment Status](https://img.shields.io/badge/Vercel-Deployed-success?logo=vercel)](https://vercel.com)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/25l188-code/Trustroute-orchestrator/pulls)
-[![Android Compatibility](https://img.shields.io/badge/Android-Native%20SDK%2029%2B-green?logo=android)](https://developer.android.com)
+[![Hardware Execution](https://img.shields.io/badge/Hardware-Raspberry%20Pi%205-red?logo=raspberrypi)](https://www.raspberrypi.com)
 
 ---
 
@@ -15,10 +15,14 @@
 ### The Problem
 As Large Language Models (LLMs) find utility in clinical workflows, running them over standard cloud infrastructure introduces two primary failures:
 1.  **PII Leaks**: Uploading raw medical prescriptions or diagnostics directly to commercial APIs violates patient confidentiality.
-2.  **Hardware Drainage**: Constantly running local inference on smartphones severely exhausts battery reserves, spikes CPU thermals (causing throttling), and competes with standard system RAM.
+2.  **Hardware Drainage**: Constantly running local inference on edge devices severely exhausts battery reserves, spikes CPU thermals (causing throttling), and competes with standard system RAM.
 
 ### The Solution: TrustRoute
 **TrustRoute** is a middleware routing gateway that evaluates **device-physics telemetry** (battery state, temperature, RAM availability, and network signal) alongside **task complexity and data sensitivity** to orchestrate the execution layer. It determines whether to process queries on-device (via optimized, quantized local open-weights) or securely offload to cloud engines.
+
+> 🛠️ **Deployment Architecture Note:**
+> *   **Team Simulator & Presentation Dashboard**: Deployed online and hosted via **Vercel** for evaluator review.
+> *   **Actual Execution Gateway**: Tested, benchmarked, and run locally using a physical **Raspberry Pi 5** board to simulate the localized edge-device hardware constraints.
 
 ---
 
@@ -84,7 +88,7 @@ TrustRoute uses a multi-variable decision matrix to balance user experience agai
 
 ## 💻 4. Technology Stack & Edge Optimizations
 
-*   **Runtime Environment**: Optimized for Snapdragon NPU/CPU architectures.
+*   **Host Edge Hardware**: **Raspberry Pi 5** (ARM Cortex-A76, simulating the mobile client).
 *   **Local Inference Host**: Executed natively via llama.cpp or Termux sandbox local loopbacks (Port `8080`).
 *   **Web Simulator (Frontend)**: HTML5, CSS3 (Glassmorphism design language), Vanilla ES5-Safe JavaScript.
 *   **Visual Analytics**: Static inline SVG Vector fallbacks with dynamic DOM path updates for robust offline rendering.
@@ -96,7 +100,7 @@ TrustRoute uses a multi-variable decision matrix to balance user experience agai
 ### System Prerequisites
 To run the local simulator, you only need a modern web browser. 
 
-### Local Execution (Static Sandbox)
+### Local Execution (Static Sandbox / Raspberry Pi)
 1.  Clone this repository to your local machine:
     ```bash
     git clone https://github.com/25l188-code/Trustroute-orchestrator.git
