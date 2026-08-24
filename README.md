@@ -23,6 +23,7 @@ As Large Language Models (LLMs) find utility in clinical workflows, running them
 > 🛠️ **Deployment Architecture Note:**
 > *   **Team Simulator & Presentation Dashboard**: Deployed online and hosted via **Vercel** for evaluator review.
 > *   **Actual Execution Gateway**: Tested, benchmarked, and run locally using a physical **Raspberry Pi 5** board to simulate the localized edge-device hardware constraints.
+> *   **Production Android Client**: Being developed using **Android Studio** for app development, leveraging the **Termux** environment and **Termux:API** to run the `llama.cpp` local AI model execution sandbox natively on Android devices.
 
 ---
 
@@ -88,8 +89,10 @@ TrustRoute uses a multi-variable decision matrix to balance user experience agai
 
 ## 💻 4. Technology Stack & Edge Optimizations
 
+*   **App Development**: **Android Studio** (Native Android Kotlin/Java SDK).
+*   **Linux Sandbox Layer**: **Termux** & **Termux:API** (for local CLI environments on Android).
 *   **Host Edge Hardware**: **Raspberry Pi 5** (ARM Cortex-A76, simulating the mobile client).
-*   **Local Inference Host**: Executed natively via llama.cpp or Termux sandbox local loopbacks (Port `8080`).
+*   **Local Inference Host**: Executed natively via `llama.cpp` or Termux sandbox local loopbacks (Port `8080`).
 *   **Web Simulator (Frontend)**: HTML5, CSS3 (Glassmorphism design language), Vanilla ES5-Safe JavaScript.
 *   **Visual Analytics**: Static inline SVG Vector fallbacks with dynamic DOM path updates for robust offline rendering.
 
