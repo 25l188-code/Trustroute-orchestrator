@@ -1,13 +1,30 @@
-# TrustRoute: Dynamic Multi-Agent AI Platform & Dashboard
+# TrustRoute: Dynamic Multi-Agent AI Routing Platform
+> **Proof of Concept Submission for the iQOO Hackathon**
+> 
+> *A device-physics-aware local AI orchestrator designed to route queries dynamically between edge NPUs and secure cloud stacks based on battery, thermal thresholds, RAM availability, and PII sensitivity.*
 
-TrustRoute is an on-device/hybrid local AI routing simulation dashboard. It simulates a client-side multi-agent routing system (Orchestrator, Media Extractor, Directory Surfer) that monitors physical device sensors (RAM, temperature, battery, network) to choose the optimal local LLM (Qwen, Phi-3, Gemma) or offload complex queries securely to the Cloud.
-
-This repository is optimized for **native local runs (file://)**, **GitHub Pages**, and **Vercel** deployments.
+[![GitHub License](https://img.shields.io/github/license/25l188-code/Trustroute-orchestrator?color=blue)](LICENSE)
+[![Deployment Status](https://img.shields.io/badge/Vercel-Deployed-success?logo=vercel)](https://vercel.com)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/25l188-code/Trustroute-orchestrator/pulls)
+[![Android Compatibility](https://img.shields.io/badge/Android-Native%20SDK%2029%2B-green?logo=android)](https://developer.android.com)
 
 ---
 
-## 1. System Architecture: The Three Core Agents
-We designed the system around **three specialized AI Agents** optimized for local and hybrid mobile runtimes:
+## 📖 1. Overview & Problem Statement
+
+### The Problem
+As Large Language Models (LLMs) find utility in clinical workflows, running them over standard cloud infrastructure introduces two primary failures:
+1.  **PII Leaks**: Uploading raw medical prescriptions or diagnostics directly to commercial APIs violates patient confidentiality.
+2.  **Hardware Drainage**: Constantly running local inference on smartphones severely exhausts battery reserves, spikes CPU thermals (causing throttling), and competes with standard system RAM.
+
+### The Solution: TrustRoute
+**TrustRoute** is a middleware routing gateway that evaluates **device-physics telemetry** (battery state, temperature, RAM availability, and network signal) alongside **task complexity and data sensitivity** to orchestrate the execution layer. It determines whether to process queries on-device (via optimized, quantized local open-weights) or securely offload to cloud engines.
+
+---
+
+## 🛠️ 2. Core Architecture & Multi-Agent Pipeline
+
+TrustRoute orchestrates processing using a collaborative chain of **three specialized Agentic AI nodes**:
 
 ```mermaid
 graph TD
@@ -44,57 +61,71 @@ graph TD
     F & H & I --> J
 ```
 
----
-
-## 2. Key Codebase Features
-
-1.  **Grand Cinematic Introduction**:
-    *   Features a responsive canvas particle starfield background.
-    *   Floating neon name title: **TEAM SUSTAINOVATORS** with member details:
-        *   *Priyadharshan K (Leader)*
-        *   *Vijay Manirathinam*
-        *   *Thulasi Madhava*
-2.  **Robust Event Delegator Architecture**:
-    *   Configured primary tab navigation (`switchPhoneScreen`), simulator triggers, and modal handlers directly in the HTML `<head>`.
-    *   Ensures 100% cache-immunity and immediate execution, eliminating blank screen lockouts.
-3.  **High-Fidelity SVG Fallback Graphs**:
-    *   Embedded vector-based SVG graphs directly inside the HTML templates for the **Health** and **Device** tabs.
-    *   Guarantees visual graphs display instantly under any condition (even if offline or if CDNs are blocked).
-    *   *If Chart.js is loaded, it seamlessly hides the SVG and initiates dynamic interactive canvas graphs.*
-4.  **Automatic Routing & Doctor Specialists**:
-    *   Triggering the `🩺 Dr Directory Surf` preset triggers the Orchestrator to mask PII data, lookup nearby specialists, and automatically shift the active view to the **Doctors** tab.
-    *   All specialist cards feature **`⚠️ (Simulation Only)`** tags next to phone numbers for strict safety compliance.
-5.  **Clinical Disclaimer Prompts**:
-    *   Every custom user query and preset answer in the chat screen automatically appends an official Medical Simulation note advising the user to check nearby specialist listings in the Doctors panel.
+### The Three Agents:
+1.  **Orchestrator & Router Agent**: Monitors system physics metrics and routes the query to local quantized models (Gemma-2B, Qwen-3B, Phi-3) or redirects it to Cloud APIs.
+2.  **Media Extractor & Minimizer Agent**: Evaluates inputs (text, PDFs, OCR), sanitizes medical records, and redacts Personal Identifiable Information (PII) before any network transfer.
+3.  **Directory Surfer Agent**: Scans local directory APIs to resolve doctor addresses, contact numbers, and appointment schedules.
 
 ---
 
-## 3. Directory Layout
+## ⚡ 3. Telemetry Routing Matrix & Rules
 
-All files are structured inside the `web` folder:
+TrustRoute uses a multi-variable decision matrix to balance user experience against hardware health:
 
-```text
-TrustRoute/
-├── README.md        # This documentation file
-└── web/
-    ├── index.html   # Main structure, Intro Screen, and Fail-safe Event Delegators
-    ├── style.css    # Cinematic neon styles, layout adapters, and keyframe animations
-    └── app.js       # Local LLM matrix physics engine, agent thinking animation, & fallbacks
-```
-
----
-
-## 4. How to Deploy to Vercel
-
-Because TrustRoute is a static HTML5/CSS3/JS application, Vercel will build and host it with **zero configuration**:
-1.  Go to [Vercel](https://vercel.com/) and click **Add New ➔ Project**.
-2.  Import your GitHub repository.
-3.  Set the **Root Directory** to `web` (or leave as project root if `index.html` is moved to the root).
-4.  Click **Deploy**. Your site will be live on a secure HTTPS URL in seconds!
+| Metric | Threshold / Value | Orchestration Action | Model Target |
+| :--- | :--- | :--- | :--- |
+| **Battery Level** | `< 15%` | Force Cloud Offload | Cloud API (Saves battery) |
+| **System Temperature** | `> 45°C` | Force Cloud Offload | Cloud API (Prevents thermal throttling) |
+| **Data Sensitivity** | `High (PII present)`| Redact Locally, Force Local Exec | `Qwen-2.5-3B-Instruct` |
+| **Task Complexity** | `Extreme (>= 8/10)` | Hybrid Pipeline (Redact + Cloud) | `Cloud GPT-4o` |
+| **Network Signal** | `Offline` | Force 100% Local Inference | `Phi-3-Mini (3B)` / `Gemma-2B` |
 
 ---
 
-## 5. How to Deploy to GitHub Pages
-1.  Go to your repository settings on GitHub.
-2.  Navigate to **Pages** in the sidebar.
-3.  Select **Deploy from a branch** (typically `main` or `master`), select `/ (root)` folder (or `/web` folder), and click **Save**.
+## 💻 4. Technology Stack & Edge Optimizations
+
+*   **Runtime Environment**: Optimized for Snapdragon NPU/CPU architectures.
+*   **Local Inference Host**: Executed natively via llama.cpp or Termux sandbox local loopbacks (Port `8080`).
+*   **Web Simulator (Frontend)**: HTML5, CSS3 (Glassmorphism design language), Vanilla ES5-Safe JavaScript.
+*   **Visual Analytics**: Static inline SVG Vector fallbacks with dynamic DOM path updates for robust offline rendering.
+
+---
+
+## 🚀 5. Getting Started & Local Setup
+
+### System Prerequisites
+To run the local simulator, you only need a modern web browser. 
+
+### Local Execution (Static Sandbox)
+1.  Clone this repository to your local machine:
+    ```bash
+    git clone https://github.com/25l188-code/Trustroute-orchestrator.git
+    cd Trustroute-orchestrator/web
+    ```
+2.  Open **`index.html`** directly inside your web browser (supports Chrome, Safari, Edge, Firefox).
+
+---
+
+## 📱 6. Walkthrough of the Simulator Features
+
+When you launch the live prototype:
+*   **Cinematic Intro**: Displays the hackathon credentials of **Team Sustainovators** on a custom starfield canvas backdrop.
+*   **Local AI Downloader**: Simulates model size calculations based on RAM config and downloads the local GGUF model files.
+*   **Real-Time Sliders**: Adjust the Heat, Battery, and RAM sliders on the panel. The routing flowchart updates immediately using the decision matrix.
+*   **Chatbot Console**:
+    *   Click `📋 Offline Rx OCR` or type custom clinical reports.
+    *   Watch the animated agent reasoning trace execute step-by-step.
+    *   Triggering `🩺 Dr Directory Surf` automatically navigates you to the **Doctors tab** displaying simulated contact directories.
+*   **Inline SVG Trends**: Visualizes patient health graphs instantly on the dashboard without waiting for external chart libraries.
+
+---
+
+## 👥 7. Team Sustainovators
+*   **Priyadharshan K** (Leader) — Architecture Design, Core Router, and Integration
+*   **Vijay Manirathinam** — Frontend Layout, Styling System, and Visual Aesthetics
+*   **Thulasi Madhava** — UI Animations, Visual Fallbacks, and Telemetry Matrix
+
+---
+
+## 📄 8. License
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
