@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opportunity & Vision - Intelligent Edge-Cloud Orchestration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Light Theme Palette (Matching original slide colors but refined) */
+            --bg-primary-light: #f8fafc;
+            --bg-card-light: #ffffff;
+            --text-title-light: #0f172a;
+            --text-body-light: #334155;
+            --text-muted-light: #64748b;
+            
+            --border-green: rgba(34, 197, 94, 0.25);
+            --bg-green-light: rgba(240, 253, 244, 0.5);
+            --text-green: #15803d;
+            --accent-green: #22c55e;
+            
+            --border-blue: rgba(59, 130, 246, 0.25);
+            --bg-blue-light: rgba(239, 246, 255, 0.5);
+            --text-blue: #1d4ed8;
+            --accent-blue: #3b82f6;
+            
+            --border-purple: rgba(147, 51, 234, 0.25);
+            --bg-purple-light: rgba(250, 245, 255, 0.5);
+            --text-purple: #7e22ce;
+            --accent-purple: #9333ea;
+            
+            --border-red: rgba(239, 68, 68, 0.25);
+            --bg-red-light: rgba(254, 242, 242, 0.5);
+            --text-red: #b91c1c;
+            --accent-red: #ef4444;
+            
+            --border-orange: rgba(249, 115, 22, 0.25);
+            --bg-orange-light: rgba(255, 247, 237, 0.5);
+            --text-orange: #c2410c;
+            --accent-orange: #f97316;
+
+            /* Dark Theme Palette (Matching trustroute style) */
+            --bg-primary-dark: #090616;
+            --bg-card-dark: rgba(255, 255, 255, 0.03);
+            --text-title-dark: #f8fafc;
+            --text-body-dark: #cbd5e1;
+            --text-muted-dark: #94a3b8;
+            
+            --border-green-dark: rgba(34, 197, 94, 0.3);
+            --bg-green-dark: rgba(34, 197, 94, 0.06);
+            
+            --border-blue-dark: rgba(59, 130, 246, 0.3);
+            --bg-blue-dark: rgba(59, 130, 246, 0.06);
+            
+            --border-purple-dark: rgba(147, 51, 234, 0.3);
+            --bg-purple-dark: rgba(147, 51, 234, 0.06);
+            
+            --border-red-dark: rgba(239, 68, 68, 0.3);
+            --bg-red-dark: rgba(239, 68, 68, 0.06);
+            
+            --border-orange-dark: rgba(249, 115, 22, 0.3);
+            --bg-orange-dark: rgba(249, 115, 22, 0.06);
+
+            /* Default Theme Variables (Resolved by JS/CSS class) */
+            --bg-primary: var(--bg-primary-light);
+            --bg-card: var(--bg-card-light);
+            --text-title: var(--text-title-light);
+            --text-body: var(--text-body-light);
+            --text-muted: var(--text-muted-light);
+            --card-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
+            --card-border-strength: 1px;
+            
+            --panel-bg-green: var(--bg-green-light);
+            --panel-border-green: var(--border-green);
+            
+            --panel-bg-blue: var(--bg-blue-light);
+            --panel-border-blue: var(--border-blue);
+            
+            --panel-bg-purple: var(--bg-purple-light);
+            --panel-border-purple: var(--border-purple);
+            
+            --panel-bg-red: var(--bg-red-light);
+            --panel-border-red: var(--border-red);
+            
+            --panel-bg-orange: var(--bg-orange-light);
+            --panel-border-orange: var(--border-orange);
+
+            --card-radius: 12px;
+            --transition-speed: 0.3s;
+        }
+
+        /* Dark Mode overrides */
+        .dark-mode {
+            --bg-primary: var(--bg-primary-dark);
+            --bg-card: var(--bg-card-dark);
+            --text-title: var(--text-title-dark);
+            --text-body: var(--text-body-dark);
+            --text-muted: var(--text-muted-dark);
+            --card-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7);
+            --card-border-strength: 1.5px;
+            
+            --panel-bg-green: var(--bg-green-dark);
+            --panel-border-green: var(--border-green-dark);
+            
+            --panel-bg-blue: var(--bg-blue-dark);
+            --panel-border-blue: var(--border-blue-dark);
+            
+            --panel-bg-purple: var(--bg-purple-dark);
+            --panel-border-purple: var(--border-purple-dark);
+            
+            --panel-bg-red: var(--bg-red-dark);
+            --panel-border-red: var(--border-red-dark);
+            
+            --panel-bg-orange: var(--bg-orange-dark);
+            --panel-border-orange: var(--border-orange-dark);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f172a; /* Outer page bg */
+            color: var(--text-body);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            transition: background-color var(--transition-speed);
+        }
+
+        /* 16:9 Aspect Ratio Container */
+        .slide-viewport {
+            width: 1920px;
+            height: 1080px;
+            background-color: var(--bg-primary);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 40px 50px 30px 50px;
+            overflow: hidden;
+            box-shadow: 0 25px 70px -10px rgba(0, 0, 0, 0.5);
+            transition: background-color var(--transition-speed);
+            transform-origin: center center;
+        }
+
+        /* Header Styles */
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .header h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--text-title);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .header p {
+            font-size: 18px;
+            color: var(--text-muted);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        /* Main Content Grid */
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-rows: auto auto auto;
+            gap: 20px;
+            flex-grow: 1;
+        }
+
+        /* Card / Section Panels */
+        .panel {
+            background-color: var(--bg-card);
+            border-radius: var(--card-radius);
+            box-shadow: var(--card-shadow);
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease, border-color var(--transition-speed);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .panel:hover {
+            transform: translateY(-2px);
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .panel-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .panel h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Colors for panels */
+        .panel-green {
+            border: var(--card-border-strength) solid var(--panel-border-green);
+        }
+        .panel-green h2 { color: var(--text-green); }
+        .panel-green .panel-icon { background-color: var(--panel-bg-green); color: var(--accent-green); }
+        .panel-green:hover { box-shadow: 0 10px 25px -5px rgba(34, 197, 94, 0.15); }
+
+        .panel-blue {
+            border: var(--card-border-strength) solid var(--panel-border-blue);
+        }
+        .panel-blue h2 { color: var(--text-blue); }
+        .panel-blue .panel-icon { background-color: var(--panel-bg-blue); color: var(--accent-blue); }
+        .panel-blue:hover { box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.15); }
+
+        .panel-purple {
+            border: var(--card-border-strength) solid var(--panel-border-purple);
+        }
+        .panel-purple h2 { color: var(--text-purple); }
+        .panel-purple .panel-icon { background-color: var(--panel-bg-purple); color: var(--accent-purple); }
+        .panel-purple:hover { box-shadow: 0 10px 25px -5px rgba(147, 51, 234, 0.15); }
+
+        .panel-red {
+            border: var(--card-border-strength) solid var(--panel-border-red);
+        }
+        .panel-red h2 { color: var(--text-red); }
+        .panel-red .panel-icon { background-color: var(--panel-bg-red); color: var(--accent-red); }
+        .panel-red:hover { box-shadow: 0 10px 25px -5px rgba(239, 68, 68, 0.15); }
+
+        .panel-orange {
+            border: var(--card-border-strength) solid var(--panel-border-orange);
+        }
+        .panel-orange h2 { color: var(--text-orange); }
+        .panel-orange .panel-icon { background-color: var(--panel-bg-orange); color: var(--accent-orange); }
+        .panel-orange:hover { box-shadow: 0 10px 25px -5px rgba(249, 115, 22, 0.15); }
+
+        .panel-desc {
+            font-size: 13.5px;
+            line-height: 1.5;
+            color: var(--text-body);
+            margin-bottom: 15px;
+        }
+
+        /* Specific Panel Grid Layouts */
+        .panel-1 { grid-column: 1 / 2; grid-row: 1 / 2; } /* Opportunity */
+        .panel-2 { grid-column: 2 / 3; grid-row: 1 / 2; } /* Future State */
+        .panel-3 { grid-column: 3 / 4; grid-row: 1 / 2; } /* Power Loss */
+        
+        .panel-4 { grid-column: 1 / 3; grid-row: 2 / 3; } /* True Cost Flow */
+        .panel-5 { grid-column: 3 / 4; grid-row: 2 / 3; } /* What's Wasted */
+        
+        .panel-6 { grid-column: 1 / 2.5; grid-row: 3 / 4; } /* Impact scale */
+        .panel-7 { grid-column: 2.5 / 4; grid-row: 3 / 4; } /* Why this matters */
+
+        /* Panel 1: Why Important details */
+        .opportunity-content {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .opportunity-text {
+            flex: 1;
+            font-size: 13px;
+            line-height: 1.45;
+        }
+        .rpi-graphic {
+            width: 80px;
+            height: 60px;
+            flex-shrink: 0;
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .rpi-icon {
+            width: 50px;
+            height: auto;
+        }
+
+        .opportunity-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: auto;
+        }
+        .feature-tag {
+            background-color: var(--panel-bg-green);
+            border: 1px solid var(--panel-border-green);
+            border-radius: 6px;
+            padding: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            transition: background-color 0.2s;
+        }
+        .feature-tag:hover {
+            background-color: rgba(34, 197, 94, 0.12);
+        }
+        .feature-tag svg {
+            color: var(--accent-green);
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .feature-tag-content h4 {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-title);
+            margin-bottom: 1px;
+        }
+        .feature-tag-content p {
+            font-size: 9.5px;
+            color: var(--text-muted);
+            line-height: 1.2;
+        }
+
+        /* Panel 2: Future State Workflow */
+        .future-workflow {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: auto;
+        }
+        .workflow-steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            gap: 6px;
+            position: relative;
+        }
+        .workflow-step {
+            flex: 1;
+            background-color: var(--panel-bg-blue);
+            border: 1px dashed var(--panel-border-blue);
+            border-radius: 6px;
+            padding: 8px;
+            text-align: center;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+        .step-num {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+            display: block;
+        }
+        .step-name {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-title);
+            margin-bottom: 6px;
+            display: block;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.15);
+            padding-bottom: 3px;
+        }
+        .step-bullets {
+            list-style: none;
+            text-align: left;
+            padding-left: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .step-bullets li {
+            font-size: 8px;
+            color: var(--text-muted);
+            line-height: 1.25;
+            position: relative;
+            padding-left: 6px;
+        }
+        .step-bullets li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--accent-blue);
+        }
+        .workflow-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: var(--accent-blue);
+            user-select: none;
+        }
+        .workflow-footer {
+            font-size: 10px;
+            color: var(--accent-blue);
+            text-align: center;
+            margin-top: 8px;
+            background: rgba(59, 130, 246, 0.08);
+            padding: 4px;
+            border-radius: 4px;
+            font-weight: 600;
+            border: 1px solid rgba(59, 130, 246, 0.1);
+        }
+
+        /* Panel 3: Power Loss */
+        .power-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: auto;
+        }
+        .power-steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 4px;
+        }
+        .power-card {
+            flex: 1;
+            background-color: var(--panel-bg-purple);
+            border: 1px solid var(--panel-border-purple);
+            border-radius: 6px;
+            padding: 6px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+        .power-icon {
+            width: 18px;
+            height: 18px;
+            color: var(--accent-purple);
+            margin-bottom: 2px;
+        }
+        .power-card h4 {
+            font-size: 9px;
+            font-weight: 700;
+            color: var(--text-title);
+            line-height: 1.1;
+        }
+        .power-card span {
+            font-size: 8px;
+            color: var(--text-muted);
+        }
+        .power-value {
+            font-family: 'Outfit', sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--accent-purple);
+            margin-top: 2px;
+        }
+        .power-arrow-right {
+            font-size: 10px;
+            color: var(--accent-purple);
+        }
+        .power-loss-footer {
+            font-size: 9.5px;
+            color: var(--text-muted);
+            line-height: 1.35;
+            background-color: rgba(147, 51, 234, 0.05);
+            border-left: 2px solid var(--accent-purple);
+            padding: 6px 8px;
+            border-radius: 0 4px 4px 0;
+            margin-top: 4px;
+        }
+
+        /* Panel 4: True Cost Pipeline */
+        .cost-pipeline-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            justify-content: space-between;
+        }
+        .cost-pipeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            gap: 12px;
+            margin-top: auto;
+            position: relative;
+        }
+        .pipeline-card {
+            flex: 1;
+            background-color: rgba(254, 242, 242, 0.3);
+            border: 1px solid rgba(239, 68, 68, 0.15);
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s;
+        }
+        .dark-mode .pipeline-card {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-color: rgba(255, 255, 255, 0.05);
+        }
+        .pipeline-card:hover {
+            background-color: rgba(239, 68, 68, 0.08);
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+        .pipeline-card.highlight {
+            border: 1.5px solid var(--accent-red);
+            background-color: var(--panel-bg-red);
+        }
+        .pipeline-card.highlight:hover {
+            background-color: rgba(239, 68, 68, 0.12);
+        }
+        .pipeline-card h4 {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--text-title);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+        .pipeline-icon-box {
+            width: 32px;
+            height: 32px;
+            background-color: rgba(239, 68, 68, 0.1);
+            color: var(--accent-red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 6px;
+        }
+        .pipeline-card p {
+            font-size: 9.5px;
+            color: var(--text-muted);
+            line-height: 1.25;
+        }
+        .pipeline-card.highlight p {
+            color: var(--text-body);
+        }
+        .impact-list {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            width: 100%;
+            margin-top: 4px;
+        }
+        .impact-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 9.5px;
+            font-weight: 600;
+            color: var(--text-title);
+        }
+        .impact-item svg {
+            width: 12px;
+            height: 12px;
+            color: var(--accent-red);
+        }
+
+        /* Panel 5: What's Wasted */
+        .wasted-metrics {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: auto;
+        }
+        .wasted-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px 10px;
+            background-color: rgba(239, 68, 68, 0.05);
+            border: 1px solid rgba(239, 68, 68, 0.1);
+            border-radius: 6px;
+            transition: transform 0.2s;
+        }
+        .wasted-row:hover {
+            transform: scale(1.02);
+            background-color: rgba(239, 68, 68, 0.08);
+        }
+        .wasted-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .wasted-icon {
+            color: var(--accent-red);
+            width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .wasted-left-text h4 {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--text-title);
+        }
+        .wasted-left-text p {
+            font-size: 8.5px;
+            color: var(--text-muted);
+        }
+        .wasted-badge {
+            background-color: rgba(239, 68, 68, 0.15);
+            color: var(--text-red);
+            font-family: 'Outfit', sans-serif;
+            font-size: 11.5px;
+            font-weight: 800;
+            padding: 4px 8px;
+            border-radius: 4px;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            text-align: right;
+            min-width: 75px;
+        }
+        .dark-mode .wasted-badge {
+            color: #fca5a5;
+        }
+
+        /* Panel 6: Impact Scale */
+        .scale-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .scale-box {
+            background-color: rgba(34, 197, 94, 0.04);
+            border: 1px solid rgba(34, 197, 94, 0.15);
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        .scale-box:hover {
+            transform: translateY(-2px);
+            background-color: rgba(34, 197, 94, 0.08);
+            border-color: rgba(34, 197, 94, 0.3);
+        }
+        .scale-icon {
+            color: var(--accent-green);
+            width: 18px;
+            height: 18px;
+            margin-bottom: 2px;
+        }
+        .scale-val {
+            font-family: 'Outfit', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-green);
+            margin: 2px 0;
+        }
+        .dark-mode .scale-val {
+            color: #86efac;
+        }
+        .scale-lbl {
+            font-size: 8.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            line-height: 1.2;
+        }
+        .scale-footer {
+            font-size: 10.5px;
+            font-weight: 600;
+            color: var(--text-green);
+            text-align: center;
+            padding: 6px 10px;
+            background-color: var(--panel-bg-green);
+            border: 1px solid var(--panel-border-green);
+            border-radius: 6px;
+            margin-top: auto;
+        }
+        .dark-mode .scale-footer {
+            color: #86efac;
+        }
+
+        /* Panel 7: Why this matters */
+        .matters-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            flex-grow: 1;
+        }
+        .matters-card {
+            background-color: rgba(249, 115, 22, 0.04);
+            border: 1px solid rgba(249, 115, 22, 0.15);
+            border-radius: 8px;
+            padding: 8px 10px;
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        .matters-card:hover {
+            transform: scale(1.02);
+            background-color: rgba(249, 115, 22, 0.08);
+            border-color: rgba(249, 115, 22, 0.3);
+        }
+        .matters-icon-box {
+            width: 22px;
+            height: 22px;
+            background-color: rgba(249, 115, 22, 0.15);
+            color: var(--accent-orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .matters-info h4 {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-title);
+            margin-bottom: 2px;
+        }
+        .matters-info p {
+            font-size: 9px;
+            color: var(--text-muted);
+            line-height: 1.25;
+        }
+
+        /* Interactive controls for Presentation Mode */
+        .controls-overlay {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+        }
+        .btn-ctrl {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-title);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.2s;
+        }
+        .btn-ctrl:hover {
+            transform: translateY(-1px);
+            background-color: var(--text-title);
+            color: var(--bg-primary);
+            border-color: var(--text-title);
+        }
+        .light-mode .btn-ctrl {
+            border-color: rgba(0, 0, 0, 0.08);
+        }
+
+        /* Slide Footer info */
+        .slide-footer-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 15px;
+            margin-top: 15px;
+            font-weight: 500;
+        }
+        .light-mode .slide-footer-info {
+            border-top-color: rgba(0, 0, 0, 0.06);
+        }
+        .footer-logo {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            color: var(--text-title);
+        }
+        .footer-logo span {
+            color: var(--accent-purple);
+        }
+
+        /* CSS Animations for flows */
+        @keyframes pulse-flow {
+            0% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+            100% { opacity: 0.3; transform: scale(1); }
+        }
+        .pulse-element {
+            animation: pulse-flow 2s infinite ease-in-out;
+        }
+
+        @keyframes march {
+            0% { stroke-dashoffset: 24; }
+            100% { stroke-dashoffset: 0; }
+        }
+        .marching-ants {
+            stroke-dasharray: 6, 4;
+            animation: march 1.5s infinite linear;
+        }
+    </style>
+</head>
+<body class="dark-mode">
+
+    <!-- CONTROLS OVERLAY -->
+    <div class="controls-overlay">
+        <button class="btn-ctrl" id="theme-toggle">
+            <svg id="theme-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="4.22" x2="19.78" y2="5.64"></line>
+            </svg>
+            <span id="theme-text">Light Mode</span>
+        </button>
+        <button class="btn-ctrl" id="fit-toggle">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+            </svg>
+            <span>Fit Window</span>
+        </button>
+    </div>
+
+    <!-- PRESENTATION SLIDE -->
+    <div class="slide-viewport" id="slide-container">
+        
+        <!-- HEADER -->
+        <div class="header">
+            <h1>Opportunity & Vision</h1>
+            <p>Intelligent Edge-Cloud Orchestration for Privacy, Efficiency, and Sustainability</p>
+        </div>
+
+        <!-- GRID CONTAINER -->
+        <div class="grid-container">
+            
+            <!-- PANEL 1: WHY IS THIS AN IMPORTANT OPPORTUNITY? -->
+            <div class="panel panel-green panel-1">
+                <div class="panel-header">
+                    <div class="panel-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    </div>
+                    <h2>Why is this an important opportunity?</h2>
+                </div>
+                
+                <div class="opportunity-content">
+                    <div class="opportunity-text">
+                        Establishing a local edge-cloud coordinator (running on cheap devices like <strong>Raspberry Pi 5</strong>) lets enterprise systems leverage cloud-scale reasoning while guaranteeing local data privacy and reducing overhead.
+                    </div>
+                    <div class="rpi-graphic">
+                        <!-- Raspberry Pi SVG Illustration -->
+                        <svg class="rpi-icon" viewBox="0 0 80 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="5" y="10" width="70" height="40" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+                            <rect x="10" y="5" width="15" height="10" rx="1" fill="#475569"/>
+                            <rect x="35" y="5" width="20" height="10" rx="1" fill="#475569"/>
+                            <!-- GPIO Pin Row -->
+                            <line x1="12" y1="45" x2="68" y2="45" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 3"/>
+                            <!-- Chip Broadcom -->
+                            <rect x="30" y="20" width="18" height="18" rx="2" fill="#ef4444" stroke="#f87171" stroke-width="1"/>
+                            <circle cx="39" cy="29" r="4" fill="#ffffff" opacity="0.3"/>
+                            <text x="39" y="31" fill="#ffffff" font-size="5" font-weight="bold" text-anchor="middle">RPi5</text>
+                            <!-- Audio / Ports -->
+                            <rect x="68" y="18" width="10" height="8" rx="1" fill="#3b82f6"/>
+                            <rect x="68" y="30" width="10" height="12" rx="1" fill="#10b981"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="opportunity-features">
+                    <div class="feature-tag">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                        <div class="feature-tag-content">
+                            <h4>Keep Data Private</h4>
+                            <p>PII never leaves the local office.</p>
+                        </div>
+                    </div>
+                    <div class="feature-tag">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                        <div class="feature-tag-content">
+                            <h4>Lower Costs</h4>
+                            <p>Reduce API calls & bandwidth.</p>
+                        </div>
+                    </div>
+                    <div class="feature-tag">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        <div class="feature-tag-content">
+                            <h4>Work Offline</h4>
+                            <p>Continue during cloud outages.</p>
+                        </div>
+                    </div>
+                    <div class="feature-tag">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                        <div class="feature-tag-content">
+                            <h4>Sustainable</h4>
+                            <p>Reduce cloud load & energy waste.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 2: WHAT FUTURE STATE ARE YOU ENABLING? -->
+            <div class="panel panel-blue panel-2">
+                <div class="panel-header">
+                    <div class="panel-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="M12 16V12"></path><path d="M12 8h.01"></path></svg>
+                    </div>
+                    <h2>What future state are you enabling?</h2>
+                </div>
+                
+                <p class="panel-desc" style="margin-bottom: 8px; font-size: 12.5px;">
+                    A zero-trust, hybrid workflow where PII never leaves the local office. Cloud APIs perform heavy grading on anonymous blueprints, and local models reconstruct final answers.
+                </p>
+
+                <div class="future-workflow">
+                    <div class="workflow-steps">
+                        <div class="workflow-step">
+                            <span class="step-num">1. Local First</span>
+                            <span class="step-name" style="color: var(--accent-green)">Private</span>
+                            <ul class="step-bullets">
+                                <li>PII Detection</li>
+                                <li>Abstraction</li>
+                                <li>Blueprints</li>
+                                <li>Runs on Edge</li>
+                            </ul>
+                        </div>
+                        <div class="workflow-arrow">➔</div>
+                        <div class="workflow-step">
+                            <span class="step-num">2. Cloud</span>
+                            <span class="step-name" style="color: var(--accent-blue)">Anonymous</span>
+                            <ul class="step-bullets">
+                                <li>Anonymized data</li>
+                                <li>Heavy reasoning</li>
+                                <li>Grading / Eval</li>
+                                <li>No PII access</li>
+                            </ul>
+                        </div>
+                        <div class="workflow-arrow">➔</div>
+                        <div class="workflow-step">
+                            <span class="step-num">3. Local Final</span>
+                            <span class="step-name" style="color: var(--accent-purple)">Private</span>
+                            <ul class="step-bullets">
+                                <li>Local merge</li>
+                                <li>100% on-prem</li>
+                                <li>Secure delivery</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="workflow-footer">
+                        🛡️ Zero-Trust by Design: Sensitive data never leaves your control.
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 3: POWER LOSS IN CLOUD WORKFLOWS -->
+            <div class="panel panel-purple panel-3">
+                <div class="panel-header">
+                    <div class="panel-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                    </div>
+                    <h2>Power Loss in Cloud Workflows</h2>
+                </div>
+                
+                <p class="panel-desc" style="font-size: 11.5px; margin-bottom: 8px; font-style: italic;">
+                    Typical Power Flow in Cloud Processing:
+                </p>
+
+                <div class="power-flow">
+                    <div class="power-steps">
+                        <div class="power-card">
+                            <svg class="power-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                            <h4>Electricity In</h4>
+                            <div class="power-value">100%</div>
+                        </div>
+                        <div class="power-arrow-right">➔</div>
+                        <div class="power-card">
+                            <svg class="power-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                            <h4>Data Center</h4>
+                            <span>~40-50% lost as heat</span>
+                            <div class="power-value" style="color: var(--accent-red)">Loss</div>
+                        </div>
+                        <div class="power-arrow-right">➔</div>
+                        <div class="power-card">
+                            <svg class="power-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+                            <h4>IT Compute</h4>
+                            <span>~10-15% effective use</span>
+                            <div class="power-value">Loss</div>
+                        </div>
+                        <div class="power-arrow-right">➔</div>
+                        <div class="power-card" style="background-color: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.3)">
+                            <svg class="power-icon" style="color: #10b981" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <h4 style="color: var(--text-title)">Useful AI</h4>
+                            <span style="font-weight: 500;">~10-20% output</span>
+                            <div class="power-value" style="color: #10b981">Inference</div>
+                        </div>
+                    </div>
+
+                    <div class="power-loss-footer">
+                        💡 Only <strong>~10-20%</strong> of the electricity ultimately contributes to useful AI work. The rest is lost as heat, cooling, and infrastructure overhead.
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 4: THE TRUE COST OF SENDING EVERYTHING TO THE CLOUD -->
+            <div class="panel panel-red panel-4">
+                <div class="panel-header">
+                    <div class="panel-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    </div>
+                    <h2>The True Cost of Sending Everything to the Cloud</h2>
+                </div>
+                
+                <div class="cost-pipeline-container">
+                    <div class="cost-pipeline">
+                        <!-- SVG pipeline connection lines background -->
+                        <svg style="position: absolute; top: 50%; left: 0; width: 100%; height: 2px; transform: translateY(-50%); z-index: 1; pointer-events: none;">
+                            <line x1="10%" y1="1" x2="90%" y2="1" stroke="rgba(239, 68, 68, 0.2)" stroke-width="2" class="marching-ants"/>
+                        </svg>
+                        
+                        <div class="pipeline-card" style="z-index: 2;">
+                            <div class="pipeline-icon-box">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                            </div>
+                            <h4>Raw File Upload</h4>
+                            <p>Example: 10 MB Resume PDF</p>
+                        </div>
+                        <div class="pipeline-card" style="z-index: 2;">
+                            <div class="pipeline-icon-box">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.2 15c.7-1.2 1-2.5.7-3.9-.6-3-3.1-5.2-6.1-5.4-3.1-.3-6 1.3-7.1 4.1C6 9.8 4 11.6 4 14c0 3.3 2.7 6 6 6h10c2.2 0 4-1.8 4-4 0-.9-.3-1.8-.8-2.5z"/></svg>
+                            </div>
+                            <h4>Sent to Cloud</h4>
+                            <p>Pushes raw candidate details over WAN</p>
+                        </div>
+                        <div class="pipeline-card" style="z-index: 2;">
+                            <div class="pipeline-icon-box">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+                            </div>
+                            <h4>Data Center Processing</h4>
+                            <p>Servers process unoptimized files</p>
+                        </div>
+                        <div class="pipeline-card highlight" style="z-index: 2;">
+                            <div class="pipeline-icon-box" style="background-color: rgba(255, 255, 255, 0.2); color: #fff;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                            </div>
+                            <h4 style="color: #fff">Infrastructure Impact</h4>
+                            <div class="impact-list">
+                                <span class="impact-item" style="color: #fca5a5;">⚡ Energy</span>
+                                <span class="impact-item" style="color: #fca5a5;">🔥 Heat</span>
+                                <span class="impact-item" style="color: #fca5a5;">💧 Water</span>
+                            </div>
+                        </div>
+                        <div class="pipeline-card" style="z-index: 2;">
+                            <div class="pipeline-icon-box">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l-7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                            </div>
+                            <h4>Environmental Result</h4>
+                            <p style="font-weight: 600; color: var(--accent-red)">More Emissions & Resource Waste</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 5: WHAT'S WASTED -->
+            <div class="panel panel-red panel-5">
+                <div class="panel-header">
+                    <div class="panel-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-.7-2.7-1.1-4.5c-.2-.8-1-1.5-1.9-1.5H9c-.9 0-1.7.7-1.9 1.5C6.7 7.3 6 10 6 10s-2.7.6-4.5 1.1C.7 11.3 0 12.1 0 13v3c0 .6.4 1 1 1h2m16 0v2c0 .6-.4 1-1 1H4c-.6 0-1-.4-1-1v-2m16 0H3m6-12v6m6-6v6"/></svg>
+                    </div>
+                    <h2>What's Wasted (Typical Estimates)</h2>
+                </div>
+                
+                <div class="wasted-metrics">
+                    <div class="wasted-row">
+                        <div class="wasted-left">
+                            <div class="wasted-icon">📂</div>
+                            <div class="wasted-left-text">
+                                <h4>Data Transferred</h4>
+                                <p>~90% of file content is unnecessary (Only 10% relevant)</p>
+                            </div>
+                        </div>
+                        <div class="wasted-badge">~9 MB wasted</div>
+                    </div>
+                    <div class="wasted-row">
+                        <div class="wasted-left">
+                            <div class="wasted-icon">⚡</div>
+                            <div class="wasted-left-text">
+                                <h4>Energy Consumed</h4>
+                                <p>~0.2 - 0.5 Wh per MB processed in cloud</p>
+                            </div>
+                        </div>
+                        <div class="wasted-badge">~2 - 5 Wh</div>
+                    </div>
+                    <div class="wasted-row">
+                        <div class="wasted-left">
+                            <div class="wasted-icon">💨</div>
+                            <div class="wasted-left-text">
+                                <h4>CO₂ Emissions</h4>
+                                <p>~0.2 - 0.4 g of CO₂ per Wh (Global average)</p>
+                            </div>
+                        </div>
+                        <div class="wasted-badge">~0.4 - 2 g</div>
+                    </div>
+                    <div class="wasted-row">
+                        <div class="wasted-left">
+                            <div class="wasted-icon">💧</div>
+                            <div class="wasted-left-text">
+                                <h4>Water Usage</h4>
+                                <p>~0.5 - 2 L of water per kWh used for cooling</p>
+                            </div>
+                        </div>
+                        <div class="wasted-badge">~1 - 10 mL</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PANEL 6: THE IMPACT AT SCALE -->
+            <div class="panel panel-green panel-6">
+                <div class="panel-header">
+                    <div class="panel-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    </div>
+                    <h2>The Impact at Scale (Per 1 Million Requests)</h2>
+                </div>
+                
+                <div class="scale-grid">
+                    <div class="scale-box">
+                        <svg class="scale-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                        <div class="scale-val">~10 TB</div>
+                        <div class="scale-lbl">Unnecessary Data Transferred</div>
+                    </div>
+                    <div class="scale-box">
+                        <svg class="scale-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        <div class="scale-val">~2k - 5k kWh</div>
+                        <div class="scale-lbl">Extra Energy Consumed</div>
+                    </div>
+                    <div class="scale-box">
+                        <svg class="scale-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                        <div class="scale-val">~800 - 2k kg</div>
+                        <div class="scale-lbl">Extra CO₂ Emissions</div>
+                    </div>
+                    <div class="scale-box">
+                        <svg class="scale-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 9.172V5L8 4z"/></svg>
+                        <div class="scale-val">~5k - 20k L</div>
+                        <div class="scale-lbl">Extra Water Consumed</div>
+                    </div>
+                </div>
+
+                <div class="scale-footer">
+                    🍀 This is avoidable waste — caused only by sending everything to the cloud without local intelligence.
+                </div>
+            </div>
+
+            <!-- PANEL 7: WHY THIS MATTERS -->
+            <div class="panel panel-orange panel-7">
+                <div class="panel-header">
+                    <div class="panel-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 22h20L12 2z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                    </div>
+                    <h2>Why this matters</h2>
+                </div>
+                
+                <div class="matters-grid">
+                    <div class="matters-card">
+                        <div class="matters-icon-box">💰</div>
+                        <div class="matters-info">
+                            <h4>Cost Impact</h4>
+                            <p>Higher cloud bills due to unnecessary server processing and data egress.</p>
+                        </div>
+                    </div>
+                    <div class="matters-card">
+                        <div class="matters-icon-box">🌍</div>
+                        <div class="matters-info">
+                            <h4>Environmental Impact</h4>
+                            <p>More energy, heat, and cooling water consumption, leading to higher carbon emissions.</p>
+                        </div>
+                    </div>
+                    <div class="matters-card">
+                        <div class="matters-icon-box">⚡</div>
+                        <div class="matters-info">
+                            <h4>Performance Impact</h4>
+                            <p>Network delays, bandwidth congestion, and susceptibility to cloud service outages.</p>
+                        </div>
+                    </div>
+                    <div class="matters-card">
+                        <div class="matters-icon-box">🔒</div>
+                        <div class="matters-info">
+                            <h4>Privacy Impact</h4>
+                            <p>Compliance bottlenecks and exposure risks for candidate PII data.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- FOOTER INFO -->
+        <div class="slide-footer-info">
+            <div class="footer-logo">redrob <span>| H2S</span></div>
+            <div>TrustRoute Edge-Cloud Orchestration</div>
+            <div>Slide 6 / 16</div>
+        </div>
+
+    </div>
+
+    <script>
+        // Interactive Scale-to-Fit Page script
+        const slide = document.getElementById('slide-container');
+        
+        function resizeSlide() {
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+            
+            // Standard scale factors
+            const scaleX = windowWidth / 1920;
+            const scaleY = windowHeight / 1080;
+            
+            // Keep the aspect ratio: use the minimum scale factor
+            const scale = Math.min(scaleX, scaleY) * 0.95; // 0.95 to add a small margin
+            
+            slide.style.transform = `scale(${scale})`;
+        }
+        
+        window.addEventListener('resize', resizeSlide);
+        // Initial call
+        resizeSlide();
+        
+        // Fit Toggle Button
+        let isFitMode = true;
+        const fitToggleBtn = document.getElementById('fit-toggle');
+        fitToggleBtn.addEventListener('click', () => {
+            isFitMode = !isFitMode;
+            if (isFitMode) {
+                resizeSlide();
+                window.addEventListener('resize', resizeSlide);
+                fitToggleBtn.querySelector('span').textContent = "Fit Window";
+            } else {
+                slide.style.transform = 'none';
+                window.removeEventListener('resize', resizeSlide);
+                fitToggleBtn.querySelector('span').textContent = "Original Size";
+            }
+        });
+
+        // Theme Toggle Button
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const body = document.body;
+        const themeText = document.getElementById('theme-text');
+        const themeIcon = document.getElementById('theme-icon');
+
+        themeToggleBtn.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            body.classList.toggle('light-mode');
+            
+            const isDark = body.classList.contains('dark-mode');
+            themeText.textContent = isDark ? "Light Mode" : "Dark Mode";
+            
+            // Update icon
+            if (isDark) {
+                themeIcon.innerHTML = `
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="4.22" x2="19.78" y2="5.64"></line>
+                `;
+            } else {
+                themeIcon.innerHTML = `
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

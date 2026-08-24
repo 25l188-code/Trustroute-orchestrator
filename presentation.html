@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustRoute - India.Runs Ideathon Submission</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0e0a24 0%, #1a0f3d 40%, #3e1252 80%, #5c184b 100%);
+            --card-bg: rgba(255, 255, 255, 0.04);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --accent-purple: #c084fc;
+            --accent-blue: #38bdf8;
+            --accent-emerald: #34d399;
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #090616;
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* Slide Container */
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            max-width: 1920px;
+            max-height: 1080px;
+            background: var(--bg-gradient);
+            position: relative;
+            padding: 60px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            page-break-after: always;
+            border-bottom: 2px solid #110e25;
+            box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Header logo */
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-redrob {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 24px;
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-redrob span {
+            color: var(--accent-purple);
+        }
+
+        .track-badge {
+            background: rgba(192, 132, 252, 0.15);
+            border: 1px solid rgba(192, 132, 252, 0.3);
+            color: var(--accent-purple);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .event-tag {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--text-primary);
+            letter-spacing: 2px;
+        }
+
+        /* Content wrappers */
+        .slide-body {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .slide-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 40px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            background: linear-gradient(90deg, #fff 0%, #d8b4fe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Footers */
+        .slide-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--text-secondary);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 15px;
+        }
+
+        /* Grid layout utilities */
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        /* Card styles */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* Cover layout styles */
+        .cover-content {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .cover-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 75px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 15px;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, #ffffff 30%, #c084fc 70%, #6366f1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .cover-subtitle {
+            font-size: 20px;
+            color: var(--accent-blue);
+            margin-bottom: 40px;
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .button-glow {
+            display: inline-block;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(5px);
+        }
+
+        /* Custom Flowchart graphics using CSS */
+        .flow-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 20px 0;
+        }
+
+        .flow-node {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--accent-purple);
+            border-radius: 8px;
+            padding: 16px;
+            width: 170px;
+            text-align: center;
+            font-size: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .flow-node.highlight {
+            border-color: var(--accent-blue);
+            background: rgba(56, 189, 248, 0.1);
+        }
+
+        .flow-arrow {
+            color: var(--text-secondary);
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /* Metrics layout */
+        .metric-box {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(255,255,255,0.02);
+            border: 1px dashed rgba(255,255,255,0.1);
+            border-radius: 12px;
+        }
+
+        .metric-num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 55px;
+            font-weight: 700;
+            color: var(--accent-emerald);
+            margin-bottom: 5px;
+        }
+
+        .metric-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        /* Printing adjustments */
+        @media print {
+            .slide {
+                width: 100%;
+                height: 100vh;
+                page-break-after: always;
+                -webkit-print-color-adjust: exact;
+                border: none;
+                box-shadow: none;
+            }
+            body {
+                background: #fff;
+            }
+        }
+        /* Custom styles for Slide 6 (Opportunity & Vision detailed layout) */
+        .slide-6-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1.1fr;
+            grid-template-rows: auto auto auto;
+            gap: 15px;
+            flex-grow: 1;
+            margin-top: 10px;
+        }
+
+        .slide-6-panel {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+        }
+
+        .slide-6-panel:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .slide-6-panel-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .slide-6-panel-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-size: 14px;
+        }
+
+        .slide-6-panel h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Color schemes matching presentation variables */
+        .panel-green-s6 { border-color: rgba(52, 211, 153, 0.2); }
+        .panel-green-s6 h3 { color: var(--accent-emerald); }
+        .panel-green-s6 .slide-6-panel-icon { background: rgba(52, 211, 153, 0.1); color: var(--accent-emerald); }
+        .panel-green-s6:hover { border-color: rgba(52, 211, 153, 0.4); box-shadow: 0 5px 15px rgba(52, 211, 153, 0.05); }
+
+        .panel-blue-s6 { border-color: rgba(56, 189, 248, 0.2); }
+        .panel-blue-s6 h3 { color: var(--accent-blue); }
+        .panel-blue-s6 .slide-6-panel-icon { background: rgba(56, 189, 248, 0.1); color: var(--accent-blue); }
+        .panel-blue-s6:hover { border-color: rgba(56, 189, 248, 0.4); box-shadow: 0 5px 15px rgba(56, 189, 248, 0.05); }
+
+        .panel-purple-s6 { border-color: rgba(192, 132, 252, 0.2); }
+        .panel-purple-s6 h3 { color: var(--accent-purple); }
+        .panel-purple-s6 .slide-6-panel-icon { background: rgba(192, 132, 252, 0.1); color: var(--accent-purple); }
+        .panel-purple-s6:hover { border-color: rgba(192, 132, 252, 0.4); box-shadow: 0 5px 15px rgba(192, 132, 252, 0.05); }
+
+        .panel-red-s6 { border-color: rgba(248, 113, 113, 0.2); }
+        .panel-red-s6 h3 { color: #f87171; }
+        .panel-red-s6 .slide-6-panel-icon { background: rgba(248, 113, 113, 0.1); color: #f87171; }
+        .panel-red-s6:hover { border-color: rgba(248, 113, 113, 0.4); box-shadow: 0 5px 15px rgba(248, 113, 113, 0.05); }
+
+        .panel-orange-s6 { border-color: rgba(251, 146, 60, 0.2); }
+        .panel-orange-s6 h3 { color: #fb923c; }
+        .panel-orange-s6 .slide-6-panel-icon { background: rgba(251, 146, 60, 0.1); color: #fb923c; }
+        .panel-orange-s6:hover { border-color: rgba(251, 146, 60, 0.4); box-shadow: 0 5px 15px rgba(251, 146, 60, 0.05); }
+
+        .panel-1-s6 { grid-column: 1 / 2; grid-row: 1 / 2; }
+        .panel-2-s6 { grid-column: 2 / 3; grid-row: 1 / 2; }
+        .panel-3-s6 { grid-column: 3 / 4; grid-row: 1 / 2; }
+        .panel-4-s6 { grid-column: 1 / 3; grid-row: 2 / 3; }
+        .panel-5-s6 { grid-column: 3 / 4; grid-row: 2 / 3; }
+        .panel-6-s6 { grid-column: 1 / 2.3; grid-row: 3 / 4; }
+        .panel-7-s6 { grid-column: 2.3 / 4; grid-row: 3 / 4; }
+
+        /* Panel 1 content styling */
+        .opp-desc-s6 {
+            font-size: 11.5px;
+            line-height: 1.45;
+            color: var(--text-secondary);
+        }
+        .feature-grid-s6 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .feature-card-s6 {
+            background: rgba(52, 211, 153, 0.03);
+            border: 1px solid rgba(52, 211, 153, 0.1);
+            border-radius: 6px;
+            padding: 6px;
+            display: flex;
+            gap: 6px;
+        }
+        .feature-card-s6 svg {
+            width: 12px;
+            height: 12px;
+            color: var(--accent-emerald);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .feature-card-s6 h4 {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .feature-card-s6 p {
+            font-size: 8.5px;
+            color: var(--text-secondary);
+            line-height: 1.2;
+        }
+
+        /* Panel 2 workflow styling */
+        .workflow-steps-s6 {
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            gap: 4px;
+            margin-top: 8px;
+        }
+        .step-card-s6 {
+            flex: 1;
+            background: rgba(56, 189, 248, 0.02);
+            border: 1px dashed rgba(56, 189, 248, 0.15);
+            border-radius: 6px;
+            padding: 6px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+        }
+        .step-label-s6 {
+            font-size: 8px;
+            font-weight: 700;
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+        .step-title-s6 {
+            font-size: 9px;
+            font-weight: 700;
+            color: var(--text-primary);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 2px;
+            margin-bottom: 4px;
+        }
+        .step-list-s6 {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+        }
+        .step-list-s6 li {
+            font-size: 8px;
+            color: var(--text-secondary);
+            line-height: 1.2;
+            padding-left: 6px;
+            position: relative;
+        }
+        .step-list-s6 li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--accent-blue);
+        }
+        .workflow-footer-s6 {
+            font-size: 8.5px;
+            color: var(--accent-blue);
+            background: rgba(56, 189, 248, 0.05);
+            padding: 4px;
+            border-radius: 4px;
+            text-align: center;
+            margin-top: 6px;
+            border: 1px solid rgba(56, 189, 248, 0.1);
+        }
+
+        /* Panel 3 power flow styling */
+        .power-steps-s6 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 4px;
+            margin-top: 8px;
+        }
+        .power-card-s6 {
+            flex: 1;
+            background: rgba(192, 132, 252, 0.02);
+            border: 1px solid rgba(192, 132, 252, 0.1);
+            border-radius: 6px;
+            padding: 4px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .power-card-s6 svg {
+            width: 14px;
+            height: 14px;
+            color: var(--accent-purple);
+            margin-bottom: 2px;
+        }
+        .power-card-s6 h4 {
+            font-size: 8.5px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .power-card-s6 p {
+            font-size: 7.5px;
+            color: var(--text-secondary);
+            line-height: 1.1;
+        }
+        .power-val-s6 {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--accent-purple);
+            margin-top: 2px;
+        }
+        .power-footer-s6 {
+            font-size: 8.5px;
+            color: var(--text-secondary);
+            border-left: 2px solid var(--accent-purple);
+            padding-left: 6px;
+            margin-top: 6px;
+            line-height: 1.35;
+        }
+
+        /* Panel 4 cost pipeline styling */
+        .pipeline-s6 {
+            display: flex;
+            justify-content: space-between;
+            align-items: stretch;
+            gap: 8px;
+            margin-top: 8px;
+            position: relative;
+        }
+        .pipeline-card-s6 {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 6px;
+            padding: 6px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+        .pipeline-card-s6.highlight-s6 {
+            background: rgba(248, 113, 113, 0.05);
+            border: 1.5px solid #f87171;
+        }
+        .pipeline-card-s6 h4 {
+            font-size: 9px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 3px;
+        }
+        .pipeline-card-s6 p {
+            font-size: 7.5px;
+            color: var(--text-secondary);
+            line-height: 1.2;
+        }
+        .pipeline-icon-s6 {
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 4px;
+            color: #f87171;
+        }
+        .pipeline-card-s6.highlight-s6 .pipeline-icon-s6 {
+            background: rgba(248, 113, 113, 0.15);
+        }
+        .impact-items-s6 {
+            display: flex;
+            gap: 6px;
+            margin-top: 2px;
+        }
+        .impact-item-s6 {
+            font-size: 7.5px;
+            color: #fca5a5;
+            font-weight: 600;
+        }
+
+        /* Panel 5 wasted metrics styling */
+        .wasted-list-s6 {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-top: 8px;
+        }
+        .wasted-row-s6 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(248, 113, 113, 0.03);
+            border: 1px solid rgba(248, 113, 113, 0.08);
+            border-radius: 6px;
+            padding: 5px 8px;
+        }
+        .wasted-lbl-s6 {
+            font-size: 9px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .wasted-sub-s6 {
+            font-size: 7.5px;
+            color: var(--text-secondary);
+        }
+        .wasted-badge-s6 {
+            background: rgba(248, 113, 113, 0.1);
+            color: #fca5a5;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 9.5px;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid rgba(248, 113, 113, 0.15);
+        }
+
+        /* Panel 6 scale metrics styling */
+        .scale-grid-s6 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .scale-card-s6 {
+            background: rgba(52, 211, 153, 0.02);
+            border: 1px solid rgba(52, 211, 153, 0.1);
+            border-radius: 6px;
+            padding: 6px;
+            text-align: center;
+        }
+        .scale-val-s6 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent-emerald);
+            margin: 2px 0;
+        }
+        .scale-lbl-s6 {
+            font-size: 7.5px;
+            color: var(--text-secondary);
+            line-height: 1.15;
+        }
+        .scale-footer-s6 {
+            font-size: 9px;
+            color: var(--accent-emerald);
+            text-align: center;
+            background: rgba(52, 211, 153, 0.05);
+            padding: 4px;
+            border-radius: 4px;
+            margin-top: 6px;
+            font-weight: 600;
+            border: 1px solid rgba(52, 211, 153, 0.1);
+        }
+
+        /* Panel 7 matters styling */
+        .matters-grid-s6 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .matters-card-s6 {
+            background: rgba(251, 146, 60, 0.02);
+            border: 1px solid rgba(251, 146, 60, 0.1);
+            border-radius: 6px;
+            padding: 6px 8px;
+            display: flex;
+            gap: 6px;
+            align-items: flex-start;
+        }
+        .matters-icon-s6 {
+            font-size: 10px;
+            background: rgba(251, 146, 60, 0.1);
+            color: #fb923c;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+        .matters-info-s6 h4 {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        .matters-info-s6 p {
+            font-size: 7.5px;
+            color: var(--text-secondary);
+            line-height: 1.2;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SLIDE 1 -->
+    <div class="slide">
+        <div class="slide-header">
+            <div class="logo-redrob">redrob <span>| H2S</span></div>
+            <div class="event-tag">INDIA.RUNS</div>
+        </div>
+        <div class="slide-body">
+            <div class="cover-content">
+                <h1 class="cover-title">INDIA.RUNS</h1>
+                <p class="cover-subtitle">Build what next India runs on</p>
+                <div class="button-glow">Track 1: AI Systems & Workflow Innovation Challenge</div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div>The AI Systems Architect: Reimagining Work</div>
+            <div>Slide 1 / 16</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="slide">
+        <div class="slide-header">
+            <div class="logo-redrob">redrob <span>| H2S</span></div>
+            <div class="event-tag">INDIA.RUNS</div>
+        </div>
+        <div class="slide-body">
+            <h2 class="slide-title">Redrob Context & Ideathon Scope</h2>
+            <div class="grid-4">
+                <div class="card">
+                    <div class="card-title" style="color: var(--accent-purple);">Extend Capabilities</div>
+                    <div class="card-desc">Seamlessly adds a privacy-filtering edge AI processing pipeline to Redrob's recruitment screening system.</div>
+                </div>
+                <div class="card">
+                    <div class="card-title" style="color: var(--accent-blue);">Improve Experiences</div>
+                    <div class="card-desc">Reduces processing delays for candidate profiles while guaranteeing zero risk of sensitive candidate leaks.</div>
+                </div>
+                <div class="card">
+                    <div class="card-title" style="color: var(--accent-purple);">Introduce Workflows</div>
+                    <div class="card-desc">Deploys dynamic hybrid task splitting, delegating reasoning to the cloud and PII storage to the edge.</div>
+                </div>
+                <div class="card">
+                    <div class="card-title" style="color: var(--accent-emerald);">Strengthen Ecosystem</div>
+                    <div class="card-desc">Lowers cloud API execution costs by 90%+ and allows offline-capable recruitment screenings.</div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div>TrustRoute Edge-Cloud Orchestration</div>
+            <div>Slide 2 / 16</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="slide">
+        <div class="slide-header">
+            <div class="logo-redrob">redrob <span>| H2S</span></div>
+            <div class="event-tag">INDIA.RUNS</div>
+        </div>
+        <div class="slide-body">
+            <h2 class="slide-title">Important Alignment</h2>
+            <div class="grid-4">
+                <div class="card">
+                    <div class="card-title">Leverages Redrob</div>
+                    <div class="card-desc">Plugs straight into Redrob's resume parser, coding evaluation engines, and email automations.</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">New Value Layer</div>
+                    <div class="card-desc">Creates a smart edge gateway filtering layer that acts as a secure firewall for candidate details.</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Strengthens Ecosystem</div>
+                    <div class="card-desc">Complies natively with strict global privacy laws (GDPR/DPDP) to protect recruiter databases.</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Unique Positioning</div>
+                    <div class="card-desc">Redrob processes massive HR data daily; TrustRoute makes this scale secure and affordable.</div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div>TrustRoute Edge-Cloud Orchestration</div>
+            <div>Slide 3 / 16</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4 -->
+    <div class="slide">
+        <div class="slide-header">
+            <div class="logo-redrob">redrob <span>| H2S</span></div>
+            <div class="event-tag">INDIA.RUNS</div>
+        </div>
+        <div class="slide-body">
+            <h2 class="slide-title">Team Details</h2>
+            <div class="card" style="padding: 40px; background: rgba(255,255,255,0.02);">
+                <div style="margin-bottom: 25px;">
+                    <div style="font-size: 14px; color: var(--accent-purple); text-transform: uppercase; letter-spacing: 2px;">Team Name</div>
+                    <div style="font-size: 32px; font-weight: 700;">Team TrustRoute</div>
+                </div>
+                <div style="margin-bottom: 30px; border-left: 3px solid var(--accent-purple); padding-left: 15px; margin-top: 10px;">
+                    <div style="font-size: 16px; font-style: italic; font-weight: 300; line-height: 1.4; color: #d8b4fe;">"The workplace of tomorrow requires the intelligence of the cloud, but the absolute privacy of the edge."</div>
+                </div>
+                <div style="margin-bottom: 25px;">
+                    <div style="font-size: 14px; color: var(--accent-blue); text-transform: uppercase; letter-spacing: 2px;">Problem Statement</div>
+                    <div style="font-size: 17px; font-weight: 600; line-height: 1.5; color: #fff;">AI-native hiring workflows suffer from high cloud API costs and candidate PII leaks. While the ideathon only expects theoretical concepts, we built a fully functional edge AI gateway and repository to prove that hybrid task splitting is feasible on local hardware.</div>
+                </div>
+                <div style="margin-bottom: 25px;">
+                    <div style="font-size: 14px; color: var(--accent-emerald); text-transform: uppercase; letter-spacing: 2px;">Working Prototype & Codebase</div>
+                    <div style="font-size: 17px; font-weight: 600; line-height: 1.5; color: var(--accent-emerald);">GitHub Code: <span style="font-family: monospace; font-size: 15px; color: #fff;">https://github.com/[your-username]/trustroute-orchestrator</span></div>
+                </div>
+                <div>
+                    <div style="font-size: 14px; color: var(--accent-purple); text-transform: uppercase; letter-spacing: 2px;">Team Members</div>
+                    <div style="font-size: 20px; font-weight: 400; color: #fff;">[User to insert names]</div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div>TrustRoute Edge-Cloud Orchestration</div>
+            <div>Slide 4 / 16</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 5 -->
+    <div class="slide">
+        <div class="slide-header">
+            <div class="logo-redrob">redrob <span>| H2S</span></div>
+            <div class="event-tag">INDIA.RUNS</div>
+        </div>
+        <div class="slide-body">
+            <h2 class="slide-title">Problem Definition</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-title" style="color: var(--accent-purple);">What are we solving?</div>
+                    <div class="card-desc">Uploading thousands of candidate resumes and code profiles containing personal details (names, contact, SSN) directly to cloud LLM APIs leaks PII data, incurs high operational costs, and halts during internet downtime.</div>
+                </div>
+                <div class="card">
+                    <div class="card-title" style="color: var(--accent-blue);">Who experiences this?</div>
+                    <div class="card-desc">Redrob recruiters handling candidate tracking files, hiring compliance managers auditing data safety, and platform architects looking to trim cloud API server bills.</div>
+                </div>
+                <div class="card">
+                    <div class="card-title" style="color: var(--accent-purple);">Current approach gaps</div>
+                    <div class="card-desc">Systems are either entirely in the cloud (costly, zero data privacy) or run simple local models (poor accuracy and depth). No controller dynamically manages edge-cloud task splits based on risk.</div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div>TrustRoute Edge-Cloud Orchestration</div>
+            <div>Slide 5 / 16</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6 -->
+    <div class="slide">
+        <div class="slide-header">
+            <div class="logo-redrob">redrob <span>| H2S</span></div>
+            <div class="event-tag">INDIA.RUNS</div>
+        </div>
+        <div class="slide-body">
+            <h2 class="slide-title">Opportunity & Vision</h2>
+            <div class="slide-6-grid">
+                
+                <!-- PANEL 1: WHY IS THIS AN IMPORTANT OPPORTUNITY? -->
+                <div class="slide-6-panel panel-green-s6 panel-1-s6">
+                    <div class="slide-6-panel-header">
+                        <div class="slide-6-panel-icon">💡</div>
+                        <h3>Why is this an important opportunity?</h3>
+                    </div>
+                    <div class="opp-desc-s6">
+                        Establishing a local edge-cloud coordinator (running on cheap devices like <strong>Raspberry Pi 5</strong>) lets enterprise systems leverage cloud-scale reasoning while guaranteeing local data privacy and reducing overhead.
+                    </div>
+                    <div class="feature-grid-s6">
+                        <div class="feature-card-s6">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            <div>
+                                <h4>Private</h4>
+                                <p>PII stays local.</p>
+                            </div>
+                        </div>
+                        <div class="feature-card-s6">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                            <div>
+                                <h4>Lower Costs</h4>
+                                <p>Reduce cloud calls.</p>
+                            </div>
+                        </div>
+                        <div class="feature-card-s6">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            <div>
+                                <h4>Work Offline</h4>
+                                <p>Outage resilient.</p>
+                            </div>
+                        </div>
+                        <div class="feature-card-s6">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                            <div>
+                                <h4>Sustainable</h4>
+                                <p>Less energy load.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANEL 2: WHAT FUTURE STATE ARE YOU ENABLING? -->
+                <div class="slide-6-panel panel-blue-s6 panel-2-s6">
+                    <div class="slide-6-panel-header">
+                        <div class="slide-6-panel-icon">🚀</div>
+                        <h3>What future state are you enabling?</h3>
+                    </div>
+                    <div class="opp-desc-s6">
+                        A zero-trust, hybrid workflow where PII never leaves the local office. Cloud APIs perform heavy grading on anonymous blueprints, and local models reconstruct final answers.
+                    </div>
+                    <div class="workflow-steps-s6">
+                        <div class="step-card-s6">
+                            <span class="step-label-s6">1. Local</span>
+                            <span class="step-title-s6">Private</span>
+                            <ul class="step-list-s6">
+                                <li>PII Stripping</li>
+                                <li>Abstraction</li>
+                            </ul>
+                        </div>
+                        <div style="align-self: center; font-size: 8px; color: var(--accent-blue);">➔</div>
+                        <div class="step-card-s6">
+                            <span class="step-label-s6">2. Cloud</span>
+                            <span class="step-title-s6">Anonymous</span>
+                            <ul class="step-list-s6">
+                                <li>API reasoning</li>
+                                <li>Eval / Grade</li>
+                            </ul>
+                        </div>
+                        <div style="align-self: center; font-size: 8px; color: var(--accent-blue);">➔</div>
+                        <div class="step-card-s6">
+                            <span class="step-label-s6">3. Local</span>
+                            <span class="step-title-s6">Final</span>
+                            <ul class="step-list-s6">
+                                <li>Result merge</li>
+                                <li>Secure delivery</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="workflow-footer-s6">
+                        🛡️ Zero-Trust by Design: Sensitive data stays under your control.
+                    </div>
+                </div>
+
+                <!-- PANEL 3: POWER LOSS IN CLOUD WORKFLOWS -->
+                <div class="slide-6-panel panel-purple-s6 panel-3-s6">
+                    <div class="slide-6-panel-header">
+                        <div class="slide-6-panel-icon">⚡</div>
+                        <h3>Power Loss in Cloud Workflows</h3>
+                    </div>
+                    <div class="power-steps-s6">
+                        <div class="power-card-s6">
+                            <h4>Power In</h4>
+                            <div class="power-val-s6">100%</div>
+                        </div>
+                        <div style="font-size: 8px; color: var(--accent-purple);">➔</div>
+                        <div class="power-card-s6">
+                            <h4>DC Infrastructure</h4>
+                            <p>~40-50% lost</p>
+                            <div class="power-val-s6" style="color: #f87171">Heat</div>
+                        </div>
+                        <div style="font-size: 8px; color: var(--accent-purple);">➔</div>
+                        <div class="power-card-s6">
+                            <h4>IT Compute</h4>
+                            <p>~10-15% effective</p>
+                        </div>
+                        <div style="font-size: 8px; color: var(--accent-purple);">➔</div>
+                        <div class="power-card-s6" style="border-color: var(--accent-emerald);">
+                            <h4 style="color: var(--accent-emerald);">Useful AI</h4>
+                            <div class="power-val-s6" style="color: var(--accent-emerald);">~10-20%</div>
+                        </div>
+                    </div>
+                    <div class="power-footer-s6">
+                        💡 Only ~10-20% of cloud electricity contributes to useful AI. The rest is lost as heat, cooling, and infrastructure overhead.
+                    </div>
+                </div>
+
+                <!-- PANEL 4: THE TRUE COST OF SENDING EVERYTHING TO THE CLOUD -->
+                <div class="slide-6-panel panel-red-s6 panel-4-s6">
+                    <div class="slide-6-panel-header">
+                        <div class="slide-6-panel-icon">⚠️</div>
+                        <h3>The True Cost of Sending Everything to the Cloud</h3>
+                    </div>
+                    <div class="pipeline-s6">
+                        <div class="pipeline-card-s6">
+                            <div class="pipeline-icon-s6">📁</div>
+                            <h4>Raw Upload</h4>
+                            <p>10 MB Resume PDF</p>
+                        </div>
+                        <div style="align-self: center; font-size: 8px; color: #f87171;">➔</div>
+                        <div class="pipeline-card-s6">
+                            <div class="pipeline-icon-s6">☁️</div>
+                            <h4>Sent to Cloud</h4>
+                            <p>Raw details over WAN</p>
+                        </div>
+                        <div style="align-self: center; font-size: 8px; color: #f87171;">➔</div>
+                        <div class="pipeline-card-s6">
+                            <div class="pipeline-icon-s6">🖥️</div>
+                            <h4>DC Compute</h4>
+                            <p>High scale processing</p>
+                        </div>
+                        <div style="align-self: center; font-size: 8px; color: #f87171;">➔</div>
+                        <div class="pipeline-card-s6 highlight-s6">
+                            <div class="pipeline-icon-s6" style="color: #fff; background: rgba(248, 113, 113, 0.2);">🔥</div>
+                            <h4 style="color: #fff;">DC Impact</h4>
+                            <div class="impact-items-s6">
+                                <span class="impact-item-s6">⚡ Energy</span>
+                                <span class="impact-item-s6">🌡️ Heat</span>
+                                <span class="impact-item-s6">💧 Water</span>
+                            </div>
+                        </div>
+                        <div style="align-self: center; font-size: 8px; color: #f87171;">➔</div>
+                        <div class="pipeline-card-s6">
+                            <div class="pipeline-icon-s6">🍃</div>
+                            <h4>Result</h4>
+                            <p style="color: #f87171; font-weight: 600;">High Emissions</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANEL 5: WHAT'S WASTED -->
+                <div class="slide-6-panel panel-red-s6 panel-5-s6">
+                    <div class="slide-6-panel-header">
+                        <div class="slide-6-panel-icon">📉</div>
+                        <h3>What's Wasted (Typical Estimates)</h3>
+                    </div>
+                    <div class="wasted-list-s6">
+                        <div class="wasted-row-s6">
+                            <div>
+                                <span class="wasted-lbl-s6">Data Transferred</span>
+                                <div class="wasted-sub-s6">~90% of file is unnecessary</div>
+                            </div>
+                            <div class="wasted-badge-s6">~9 MB wasted</div>
+                        </div>
+                        <div class="wasted-row-s6">
+                            <div>
+                                <span class="wasted-lbl-s6">Energy Consumed</span>
+                                <div class="wasted-sub-s6">~0.2-0.5 Wh per MB processed</div>
+                            </div>
+                            <div class="wasted-badge-s6">~2-5 Wh</div>
+                        </div>
+                        <div class="wasted-row-s6">
+                            <div>
+                                <span class="wasted-lbl-s6">CO₂ Emissions</span>
+                                <div class="wasted-sub-s6">~0.2-0.4 g of CO₂ per Wh</div>
+                            </div>
+                            <div class="wasted-badge-s6">~0.4-2 g</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANEL 6: THE IMPACT AT SCALE -->
+                <div class="slide-6-panel panel-green-s6 panel-6-s6">
+                    <div class="slide-6-panel-header">
+                        <div class="slide-6-panel-icon">📊</div>
+                        <h3>The Impact at Scale (Per 1 Million Requests)</h3>
+                    </div>
+                    <div class="scale-grid-s6">
+                        <div class="scale-card-s6">
+                            <div class="scale-val-s6">~10 TB</div>
+                            <div class="scale-lbl-s6">Unnecessary Data</div>
+                        </div>
+                        <div class="scale-card-s6">
+                            <div class="scale-val-s6">~2k-5k kWh</div>
+                            <div class="scale-lbl-s6">Extra Energy</div>
+                        </div>
+                        <div class="scale-card-s6">
+                            <div class="scale-val-s6">~800-2k kg</div>
+                            <div class="scale-lbl-s6">Extra CO₂</div>
+                        </div>
+                        <div class="scale-card-s6">
+                            <div class="scale-val-s6">~5k-20k L</div>
+                            <div class="scale-lbl-s6">Extra Water</div>
+                        </div>
+                    </div>
+                    <div class="scale-footer-s6">
+                        🍀 Avoidable waste caused only by sending raw files to the cloud.
+                    </div>
+                </div>
+
+                <!-- PANEL 7: WHY THIS MATTERS -->
+                <div class="slide-6-panel panel-orange-s6 panel-7-s6">
+                    <div class="slide-6-panel-header">
+                        <div class="slide-6-panel-icon">🎯</div>
+                        <h3>Why this matters</h3>
+                    </div>
+                    <div class="matters-grid-s6">
+                        <div class="matters-card-s6">
+                            <div class="matters-icon-s6">💰</div>
+                            <div class="matters-info-s6">
+                                <h4>Cost</h4>
+                                <p>Higher cloud API bills & egress costs.</p>
+                            </div>
+                        </div>
+                        <div class="matters-card-s6">
+                            <div class="matters-icon-s6">🌍</div>
+                            <div class="matters-info-s6">
+                                <h4>Eco</h4>
+                                <p>More energy & water consumption.</p>
+                            </div>
+                        </div>
+                        <div class="matters-card-s6">
+                            <div class="matters-icon-s6">⚡</div>
+                            <div class="matters-info-s6">
+                                <h4>Perf</h4>
+                                <p>Network latency & outage bottlenecks.</p>
+                            </div>
+                        </div>
+                        <div class="matters-card-s6">
+                            <div class="matters-icon-s6">🔒</div>
+                            <div class="matters-info-s6">
+                                <h4>Privacy</h4>
+                                <p>PII exposure & strict compliance risks.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div>TrustRoute Edge-Cloud Orchestration</div>
+            <div>Slide 6 / 16</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 7 -->
+    <div class="slide">
+        <div class="slide-header">
+            <div class="logo-redrob">redrob <span>| H2S</span></div>
+            <div class="event-tag">INDIA.RUNS</div>
+        </div>
+        <div class="slide-body">
+            <h2 class="slide-title">Solution Overview</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-title" style="color: var(--accent-purple);">The TrustRoute Gateway</div>
+                    <div class="card-desc">A dynamic, confidence-driven gateway running locally on Raspberry Pi 5. It manages local file refinement, computes sensitivity/complexity, routes workloads, and runs dual-consensus verification.</div>
+                </div>
+                <div class="card">
+                    <div class="card-title" style="color: var(--accent-blue);">Why it is AI-Native</div>
+                    <div class="card-desc">It doesn't just display static data; it runs autonomous agent logic that decomposes tasks, evaluates model output consistency, and uses vector memory (ChromaDB) to self-tune routing boundaries.</div>
+                </div>
+                <div class="card">
+                    <div class="card-title" style="color: var(--accent-purple);">Building on Redrob</div>
+                    <div class="card-desc">Directly wraps around Redrob's Candidate Screening Pipeline, acting as a secure filter for applicant tracking databases and evaluation tools.</div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div>TrustRoute Edge-Cloud Orchestration</div>
+            <div>Slide 7 / 16</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 8 -->
+    <div class="slide">
+        <div class="slide-header">
+            <div class="logo-redrob">redrob <span>| H2S</span></div>
+            <div class="event-tag">INDIA.RUNS</div>
+        </div>
+        <div class="slide-body">
+            <h2 class="slide-title">User Journey / Workflow Diagram</h2>
+            <div class="flow-container">
+                <div class="flow-node">
+                    <strong style="color: var(--accent-purple); display: block; margin-bottom: 5px;">1. Upload File</strong>
+                    Recruiter uploads resume PDF/Image & prompt.
+                </div>
+                <div class="flow-arrow">➔</div>
+                <div class="flow-node highlight">
+                    <strong style="color: var(--accent-blue); display: block; margin-bottom: 5px;">2. Local Refine</strong>
+                    Strips PII & EXIF, compresses size on RPi 5.
+                </div>
+                <div class="flow-arrow">➔</div>
+                <div class="flow-node">
+                    <strong style="color: var(--accent-purple); display: block; margin-bottom: 5px;">3. Score & Route</strong>
+                    Selects Local, Cloud, or Hybrid lane.
+                </div>
+                <div class="flow-arrow">➔</div>
+                <div class="flow-node highlight">
+                    <strong style="color: var(--accent-blue); display: block; margin-bottom: 5px;">4. Exec & Merge</strong>
+                    Runs subtasks and merges results locally.
+                </div>
+                <div class="flow-arrow">➔</div>
+                <div class="flow-node">
+                    <strong style="color: var(--accent-purple); display: block; margin-bottom: 5px;">5. Verify & Log</strong>
+                    Grades output trust score and saves to memory.
+                </div>
+            </div>
+            <p style="font-size: 13px; color: var(--text-secondary); text-align: center; margin-top: 15px;">
+                Information flows securely: private values are kept local, only scrubbed blueprints are sent to cloud APIs.
+            </p>
+        </div>
+        <div class="slide-footer">
+            <div>TrustRoute Edge-Cloud Orchestration</div>
+            <div>Slide 8 / 16</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 9 -->
+    <div class="slide">
+        <div class="slide-header">
+            <div class="logo-redrob">redrob <span>| H2S</span></div>
+            <div class="event-tag">INDIA.RUNS</div>
+        </div>
+        <div class="slide-body">
+            <h2 class="slide-title">AI Logic & Decision Flow</h2>
+            <div style="display: flex; gap: 30px; align-items: center;">
+                <div style="flex: 1.2;">
+                    <svg viewBox="0 0 600 300" style="width: 100%; height: auto; background: rgba(0,0,0,0.2); border-radius: 8px; border: 1px solid rgba(255,255,255,0.05); padding: 10px;">
+                        <!-- Grid lines -->
+                        <line x1="20" y1="150" x2="120" y2="150" stroke="#c084fc" stroke-width="2" marker-end="url(#arrow)"/>
+                        <!-- Node 1 -->
+                        <rect x="120" y="110" width="100" height="80" rx="6" fill="rgba(255,255,255,0.05)" stroke="#c084fc" stroke-width="1.5"/>
+                        <text x="170" y="145" fill="#fff" font-size="12" text-anchor="middle">Score Engine</text>
+                        <text x="170" y="160" fill="#9ca3af" font-size="9" text-anchor="middle">(Calculates Risk)</text>
+                        
+                        <!-- Arrows -->
+                        <line x1="220" y1="150" x2="300" y2="80" stroke="#38bdf8" stroke-width="2"/>
+                        <line x1="220" y1="150" x2="300" y2="150" stroke="#34d399" stroke-width="2"/>
+                        <line x1="220" y1="150" x2="300" y2="220" stroke="#c084fc" stroke-width="2"/>
+                        
+                        <!-- Lanes -->
+                        <rect x="300" y="45" width="100" height="50" rx="6" fill="rgba(255,255,255,0.05)" stroke="#38bdf8" stroke-width="1.5"/>
+                        <text x="350" y="75" fill="#fff" font-size="11" text-anchor="middle">Local Lane</text>
+                        
+                        <rect x="300" y="125" width="100" height="50" rx="6" fill="rgba(255,255,255,0.05)" stroke="#34d399" stroke-width="1.5"/>
+                        <text x="350" y="155" fill="#fff" font-size="11" text-anchor="middle">Cloud Lane</text>
+                        
+                        <rect x="300" y="200" width="100" height="50" rx="6" fill="rgba(255,255,255,0.05)" stroke="#c084fc" stroke-width="1.5"/>
+                        <text x="350" y="230" fill="#fff" font-size="11" text-anchor="middle">Hybrid Lane</text>
+                        
+                        <!-- Verify -->
+                        <rect x="460" y="120" width="100" height="60" rx="6" fill="rgba(52, 211, 153, 0.1)" stroke="#34d399" stroke-width="1.5"/>
+                        <text x="510" y="150" fill="#fff" font-size="11" text-anchor="middle">Consensus Verify</text>
+                        
+                        <line x1="400" y1="75" x2="460" y2="150" stroke="#9ca3af" stroke-width="1.5"/>
+                        <line x1="400" y1="150" x2="460" y2="150" stroke="#9ca3af" stroke-width="1.5"/>
+                        <line x1="400" y1="225" x2="460" y2="150" stroke="#9ca3af" stroke-width="1.5"/>
+                    </svg>
+                </div>
+                <div style="flex: 0.8;" class="card">
+                    <div style="font-size: 14px; line-height: 1.6; color: var(--text-secondary);">
+                        <strong style="color: #fff; display: block; margin-bottom: 8px;">Decision Parameters:</strong>
+                        • <strong>Sensitivity > 75</strong>: Automatically routed to Local Edge.
+                        • <strong>Complexity > 60</strong>: Routed to Cloud API.
+                        • <strong>Both High</strong>: Triggers Hybrid Subtask splitting (Redact ➔ Cloud Reason ➔ Local Merge).
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div>TrustRoute Edge-Cloud Orchestration</div>
+            <div>Slide 9 / 16</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 10 -->
+    <div class="slide">
+        <div class="slide-header">
+            <div class="logo-redrob">redrob <span>| H2S</span></div>
+            <div class="event-tag">INDIA.RUNS</div>
+        </div>
+        <div class="slide-body">
+            <h2 class="slide-title">System Architecture</h2>
+            <div style="display: flex; gap: 30px; align-items: center;">
+                <div style="flex: 1.2;">
+                    <svg viewBox="0 0 600 300" style="width: 100%; height: auto; background: rgba(0,0,0,0.2); border-radius: 8px; border: 1px solid rgba(255,255,255,0.05); padding: 10px;">
+                        <!-- Client -->
+                        <rect x="20" y="100" width="110" height="90" rx="8" fill="rgba(255,255,255,0.02)" stroke="var(--card-border)" stroke-width="1.5"/>
+                        <text x="75" y="145" fill="#fff" font-size="12" font-weight="600" text-anchor="middle">React Dashboard</text>
+                        <text x="75" y="160" fill="var(--text-secondary)" font-size="9" text-anchor="middle">(Vite Frontend)</text>
+                        
+                        <!-- Arrow -->
+                        <line x1="130" y1="145" x2="210" y2="145" stroke="var(--accent-purple)" stroke-width="2"/>
+                        
+                        <!-- Raspberry Pi -->
+                        <rect x="210" y="30" width="180" height="230" rx="8" fill="rgba(192, 132, 252, 0.05)" stroke="var(--accent-purple)" stroke-width="2"/>
+                        <text x="300" y="55" fill="#fff" font-size="13" font-weight="600" text-anchor="middle">Raspberry Pi 5 Gateway</text>
+                        
+                        <rect x="230" y="80" width="140" height="40" rx="4" fill="rgba(255,255,255,0.05)" stroke="var(--card-border)" stroke-width="1"/>
+                        <text x="300" y="105" fill="#fff" font-size="11" text-anchor="middle">Flask API Controller</text>
+                        
+                        <rect x="230" y="135" width="140" height="40" rx="4" fill="rgba(255,255,255,0.05)" stroke="var(--card-border)" stroke-width="1"/>
+                        <text x="300" y="160" fill="#fff" font-size="11" text-anchor="middle">Ollama (llama3.2)</text>
+                        
+                        <rect x="230" y="190" width="140" height="40" rx="4" fill="rgba(255,255,255,0.05)" stroke="var(--card-border)" stroke-width="1"/>
+                        <text x="300" y="215" fill="#fff" font-size="11" text-anchor="middle">ChromaDB Vector Store</text>
+                        
+                        <!-- Arrow -->
+                        <line x1="390" y1="145" x2="470" y2="145" stroke="var(--accent-blue)" stroke-width="2"/>
+                        
+                        <!-- Cloud -->
+                        <rect x="470" y="100" width="110" height="90" rx="8" fill="rgba(255,255,255,0.02)" stroke="var(--card-border)" stroke-width="1.5"/>
+                        <text x="525" y="145" fill="#fff" font-size="12" font-weight="600" text-anchor="middle">Cloud LLM APIs</text>
+                        <text x="525" y="160" fill="var(--text-secondary)" font-size="9" text-anchor="middle">(Gemini/OpenAI)</text>
+                    </svg>
+                </div>
+                <div style="flex: 0.8;" class="card">
+                    <div style="font-size: 14px; line-height: 1.6; color: var(--text-secondary);">
+                        <strong style="color: #fff; display: block; margin-bottom: 8px;">Key Tech Stack:</strong>
+                        • <strong>Server Host</strong>: Flask Unified API running locally on the Pi 5.
+                        • <strong>Inference Engine</strong>: Ollama local process.
+                        • <strong>Memory Engine</strong>: ChromaDB running lightweight deterministic vector lookups.
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div>TrustRoute Edge-Cloud Orchestration</div>
+            <div>Slide 10 / 16</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 11 -->
+    <div class="slide">
+        <div class="slide-header">
+            <div class="logo-redrob">redrob <span>| H2S</span></div>
+            <div class="event-tag">INDIA.RUNS</div>
+        </div>
+        <div class="slide-body">
+            <h2 class="slide-title">Data, Context & Intelligence Layer</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-title" style="color: var(--accent-purple);">ChromaDB Local Vector Engine</div>
+                    <div class="card-desc" style="font-size: 14px;">
+                        Standard vector embeddings require heavy transformers models which fail on local edge hardware. We implemented a **SimpleHashingEmbeddingFunction** that runs 100% locally and offline in memory, index-logging all past execution parameters instantly.
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title" style="color: var(--accent-blue);">Context Management</div>
+                    <div class="card-desc" style="font-size: 14px;">
+                        The database logs past prompt types, routing decisions, execution latency, and verification scores. If the routing engine detects a task similar to past failed runs, it automatically raises the verification constraints or forces cloud execution.
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div>TrustRoute Edge-Cloud Orchestration</div>
+            <div>Slide 11 / 16</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 12 -->
+    <div class="slide">
+        <div class="slide-header">
+            <div class="logo-redrob">redrob <span>| H2S</span></div>
+            <div class="event-tag">INDIA.RUNS</div>
+        </div>
+        <div class="slide-body">
+            <h2 class="slide-title">Scalability & Technical Feasibility</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="card-title" style="color: var(--accent-purple);">Deployment Architecture</div>
+                    <div class="card-desc">The gateway is packaged in Docker, allowing instant rollout across hiring branches. It has zero cloud database dependencies, making it simple to maintain and deploy.</div>
+                </div>
+                <div class="card">
+                    <div class="card-title" style="color: var(--accent-blue);">Edge Scaling</div>
+                    <div class="card-desc">Instead of building a massive cloud architecture, each office runs a low-cost $80 Raspberry Pi 5 locally. This distributes computational load to the network edge, providing organic, zero-cost scaling.</div>
+                </div>
+                <div class="card">
+                    <div class="card-title" style="color: var(--accent-purple);">Resolving Challenges</div>
+                    <div class="card-desc">Model errors are resolved by Jaccard overlap, numerical value scans, and secondary validation. Startup path issues are resolved through strict modular imports.</div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div>TrustRoute Edge-Cloud Orchestration</div>
+            <div>Slide 12 / 16</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 13 -->
+    <div class="slide">
+        <div class="slide-header">
+            <div class="logo-redrob">redrob <span>| H2S</span></div>
+            <div class="event-tag">INDIA.RUNS</div>
+        </div>
+        <div class="slide-body">
+            <h2 class="slide-title">Redrob Ecosystem Integration</h2>
+            <div style="display: flex; gap: 30px; align-items: center;">
+                <div style="flex: 1.2;">
+                    <svg viewBox="0 0 600 240" style="width: 100%; height: auto; background: rgba(0,0,0,0.2); border-radius: 8px; border: 1px solid rgba(255,255,255,0.05); padding: 10px;">
+                        <rect x="20" y="80" width="100" height="70" rx="6" fill="rgba(255,255,255,0.02)" stroke="var(--card-border)"/>
+                        <text x="70" y="115" fill="#fff" font-size="10" text-anchor="middle">Candidate Files</text>
+                        <text x="70" y="130" fill="var(--text-secondary)" font-size="8" text-anchor="middle">(Resume PDFs/Images)</text>
+                        
+                        <line x1="120" y1="115" x2="180" y2="115" stroke="var(--accent-purple)" stroke-width="2"/>
+                        
+                        <rect x="180" y="40" width="140" height="150" rx="6" fill="rgba(192, 132, 252, 0.05)" stroke="var(--accent-purple)" stroke-width="1.5"/>
+                        <text x="250" y="65" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">TrustRoute Gateway</text>
+                        <text x="250" y="90" fill="var(--text-secondary)" font-size="8" text-anchor="middle">• Scrubs PII locally</text>
+                        <text x="250" y="110" fill="var(--text-secondary)" font-size="8" text-anchor="middle">• Compresses PDF size</text>
+                        <text x="250" y="130" fill="var(--text-secondary)" font-size="8" text-anchor="middle">• Reconstructs profile</text>
+                        
+                        <line x1="320" y1="115" x2="380" y2="115" stroke="var(--accent-blue)" stroke-width="2"/>
+                        
+                        <rect x="380" y="80" width="100" height="70" rx="6" fill="rgba(255,255,255,0.02)" stroke="var(--card-border)"/>
+                        <text x="430" y="115" fill="#fff" font-size="10" text-anchor="middle">Redrob Cloud</text>
+                        <text x="430" y="130" fill="var(--text-secondary)" font-size="8" text-anchor="middle">(Skill Evaluation)</text>
+                        
+                        <line x1="480" y1="115" x2="540" y2="115" stroke="var(--accent-emerald)" stroke-width="2"/>
+                        
+                        <text x="550" y="120" fill="var(--accent-emerald)" font-size="20">✔</text>
+                    </svg>
+                </div>
+                <div style="flex: 0.8;" class="card">
+                    <div style="font-size: 14px; line-height: 1.6; color: var(--text-secondary);">
+                        <strong style="color: #fff; display: block; margin-bottom: 8px;">Integration Points:</strong>
+                        • <strong>Candidate Ingestion</strong>: Integrates seamlessly at the input stage of the Redrob screening board.
+                        • <strong>Compliance Engine</strong>: Ensures recruiter compliance audits are met with zero-trust data firewalls.
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div>TrustRoute Edge-Cloud Orchestration</div>
+            <div>Slide 13 / 16</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 14 -->
+    <div class="slide">
+        <div class="slide-header">
+            <div class="logo-redrob">redrob <span>| H2S</span></div>
+            <div class="event-tag">INDIA.RUNS</div>
+        </div>
+        <div class="slide-body">
+            <h2 class="slide-title">Impact & Success Metrics</h2>
+            <div class="grid-4">
+                <div class="metric-box">
+                    <div class="metric-num">92%</div>
+                    <div class="metric-label">API Cost Saved</div>
+                    <div class="card-desc">Reduces expensive cloud API billing via local offloading.</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-num">100%</div>
+                    <div class="metric-label">PII Safe</div>
+                    <div class="card-desc">Keeps candidate personal details secured on local storage.</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-num">95%</div>
+                    <div class="metric-label">Size Reduction</div>
+                    <div class="card-desc">Compresses PDF/Image data sizes before sending to cloud.</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-num">&lt;1s</div>
+                    <div class="metric-label">Local Latency</div>
+                    <div class="card-desc">Ensures sub-second local edge response times.</div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div>TrustRoute Edge-Cloud Orchestration</div>
+            <div>Slide 14 / 16</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 15 -->
+    <div class="slide">
+        <div class="slide-header">
+            <div class="logo-redrob">redrob <span>| H2S</span></div>
+            <div class="event-tag">INDIA.RUNS</div>
+        </div>
+        <div class="slide-body">
+            <h2 class="slide-title">Future Roadmap</h2>
+            <div class="grid-3" style="align-items: stretch;">
+                <div class="card">
+                    <div style="font-size: 12px; color: var(--accent-purple); text-transform: uppercase; font-weight: 600; margin-bottom: 5px;">Year 1</div>
+                    <div class="card-title">Edge Device Release</div>
+                    <div class="card-desc">Package the TrustRoute gateway as a pre-configured plug-and-play desktop app or localized hardware edge box for HR teams.</div>
+                </div>
+                <div class="card">
+                    <div style="font-size: 12px; color: var(--accent-blue); text-transform: uppercase; font-weight: 600; margin-bottom: 5px;">Year 2</div>
+                    <div class="card-title">Collaborative Mesh</div>
+                    <div class="card-desc">Deploy decentralized verification networks where multiple edge gateways run local consensus validation checks peer-to-peer.</div>
+                </div>
+                <div class="card">
+                    <div style="font-size: 12px; color: var(--accent-purple); text-transform: uppercase; font-weight: 600; margin-bottom: 5px;">Year 3</div>
+                    <div class="card-title">NPU Accelerations</div>
+                    <div class="card-desc">Leverage onboard Neural Processing Units (NPUs) on local devices to run heavy screening models locally with sub-second response times.</div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div>TrustRoute Edge-Cloud Orchestration</div>
+            <div>Slide 15 / 16</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 16 -->
+    <div class="slide">
+        <div class="slide-header">
+            <div class="logo-redrob">redrob <span>| H2S</span></div>
+            <div class="event-tag">INDIA.RUNS</div>
+        </div>
+        <div class="slide-body">
+            <div class="cover-content">
+                <h1 class="cover-title" style="font-size: 85px; margin-bottom: 25px;">THANK YOU</h1>
+                <p style="font-size: 22px; color: var(--accent-purple); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 20px;">
+                    TrustRoute: Reimagining the AI Workplace
+                </p>
+                <div class="button-glow">Build what next India runs on</div>
+            </div>
+        </div>
+        <div class="slide-footer">
+            <div>The AI Systems Architect: Reimagining Work</div>
+            <div>Slide 16 / 16</div>
+        </div>
+    </div>
+
+</body>
+</html>

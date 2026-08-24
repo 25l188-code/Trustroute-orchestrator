@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script>
+        window.onerror = function(message, source, lineno, colno, error) {
+            alert("Diagnostic Info: " + message + " on line " + lineno + " inside " + source);
+            return false;
+        };
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrustRoute - iQOO Hackathon Proof of Concept</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js for Health Trends & Telemetry Graphs -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        function enterApp() {
+            var introScreen = document.getElementById('intro-screen');
+            var navbar = document.querySelector('.navbar');
+            var mainContent = document.getElementById('main-content');
+            if (introScreen) {
+                introScreen.classList.add('intro-inactive');
+            }
+            if (navbar) {
+                navbar.classList.remove('hidden-on-intro');
+                navbar.classList.add('visible-after-intro');
+            }
+            if (mainContent) {
+                mainContent.classList.remove('hidden-on-intro');
+                mainContent.classList.add('visible-after-intro');
+            }
+        }
+        function openPhoneSimulator() {
+            var modal = document.getElementById('phone-modal');
+            if (modal) {
+                modal.className = 'phone-modal-active';
+            }
+        }
+        function closePhoneSimulator() {
+            var modal = document.getElementById('phone-modal');
+            if (modal) {
+                modal.className = 'phone-modal-inactive';
+            }
+        }
+        function switchPhoneScreen(screenId, navItem) {
+            // Hide all tab screens
+            var screens = ['dashboard', 'health', 'fitness', 'device', 'doctors'];
+            for (var i = 0; i < screens.length; i++) {
+                var scr = document.getElementById('screen-' + screens[i]);
+                if (scr) scr.className = 'phone-screen-hidden';
+            }
+
+            // Show selected screen
+            var activeScr = document.getElementById('screen-' + screenId);
+            if (activeScr) activeScr.className = 'phone-screen-active';
+
+            // Highlight active nav item
+            var navItems = document.querySelectorAll('.nav-item');
+            for (var j = 0; j < navItems.length; j++) {
+                navItems[j].classList.remove('nav-active');
+            }
+            if (navItem) navItem.classList.add('nav-active');
+
+            // Render/Sync charts if switching to device/health and window charts is ready
+            if (screenId === 'health' && window.initMobileCharts) {
+                window.initMobileCharts();
+            }
+            if (screenId === 'device') {
+                var diagTemp = document.getElementById('diag-temp');
+                var diagRam = document.getElementById('diag-ram');
+                var ram = window.appRam || 16;
+                var temp = window.appTemp || 32;
+                if (diagTemp) diagTemp.innerText = temp + '\u00B0C';
+                if (diagRam) diagRam.innerText = '7.2 / ' + ram + ' GB';
+                if (window.initDeviceChart) {
+                    window.initDeviceChart();
+                }
+            }
+        }
+        function triggerAppPreset(id) {
+            if (window.triggerAppPresetImpl) {
+                window.triggerAppPresetImpl(id);
+            } else {
+                alert("Sim preset trigger: app.js is not loaded.");
+            }
+        }
+        function triggerCustomAppQuery() {
+            if (window.triggerCustomAppQueryImpl) {
+                window.triggerCustomAppQueryImpl();
+            } else {
+                alert("Sim query trigger: app.js is not loaded.");
+            }
+        }
+        function addMobileReport() {
+            if (window.addMobileReportImpl) {
+                window.addMobileReportImpl();
+            } else {
+                alert("Sim report upload: app.js is not loaded.");
+            }
+        }
+        function pairWearableWatch() {
+            if (window.pairWearableWatchImpl) {
+                window.pairWearableWatchImpl();
+            } else {
+                alert("Sim watch pairing: app.js is not loaded.");
+            }
+        }
+        function updateFitnessTargets() {
+            if (window.updateFitnessTargetsImpl) {
+                window.updateFitnessTargetsImpl();
+            } else {
+                alert("Sim goals update: app.js is not loaded.");
+            }
+        }
+        function updateDevTelemetry() {
+            if (window.updateDevTelemetryImpl) {
+                window.updateDevTelemetryImpl();
+            } else {
+                alert("Sim developer telemetry: app.js is not loaded.");
+            }
+        }
+        function showNodeInfo(nodeId) {
+            if (window.showNodeInfoImpl) {
+                window.showNodeInfoImpl(nodeId);
+            } else {
+                alert("Concept node details: app.js is not loaded.");
+            }
+        }
+        function showBlueprintInfo(title, desc) {
+            if (window.showBlueprintInfoImpl) {
+                window.showBlueprintInfoImpl(title, desc);
+            } else {
+                alert("Blueprint details: app.js is not loaded.");
+            }
+        }
+        function goToRecommendation() {
+            var setupRam = document.getElementById('setup-ram');
+            var ram = setupRam ? setupRam.value : '16';
+            
+            // Model selection mapping logic (Suggest Qwen/Gemma)
+            var modelName = '';
+            var modelSize = '';
+            var modelSpeed = '';
+            var modelRam = '';
+
+            if (ram === '16') {
+                modelName = 'Phi-3.5-MoE (6B) - Mobile Native';
+                modelSize = '3.8 GB';
+                modelSpeed = '20 tokens/sec';
+                modelRam = '4.5 GB';
+            } else if (ram === '12') {
+                modelName = 'Qwen-2.5-3B-Instruct (Quantized)';
+                modelSize = '1.9 GB';
+                modelSpeed = '26 tokens/sec';
+                modelRam = '2.6 GB';
+            } else {
+                modelName = 'Gemma-2-2B-IT (Quantized)';
+                modelSize = '1.6 GB';
+                modelSpeed = '32 tokens/sec';
+                modelRam = '2.2 GB';
+            }
+
+            var modelNameEl = document.getElementById('recommended-model-name');
+            var modelSizeEl = document.getElementById('rec-model-size');
+            var modelSpeedEl = document.getElementById('rec-model-speed');
+            var modelRamEl = document.getElementById('rec-model-ram');
+
+            if (modelNameEl) modelNameEl.innerText = modelName;
+            if (modelSizeEl) modelSizeEl.innerText = modelSize;
+            if (modelSpeedEl) modelSpeedEl.innerText = modelSpeed;
+            if (modelRamEl) modelRamEl.innerText = modelRam;
+
+            // Transition screens
+            var screenConfig = document.getElementById('screen-config');
+            var screenRecommendation = document.getElementById('screen-recommendation');
+            if (screenConfig) screenConfig.className = 'phone-screen-hidden';
+            if (screenRecommendation) screenRecommendation.className = 'phone-screen-active';
+        }
+        function startModelDownload() {
+            var screenRecommendation = document.getElementById('screen-recommendation');
+            var screenDownload = document.getElementById('screen-download');
+            if (screenRecommendation) screenRecommendation.className = 'phone-screen-hidden';
+            if (screenDownload) screenDownload.className = 'phone-screen-active';
+
+            var progressBar = document.getElementById('model-download-progress');
+            var downloadPct = document.getElementById('download-pct-value');
+            var downloadStatus = document.getElementById('download-status');
+            var chipStatus = document.getElementById('chip-status');
+            var screenDashboard = document.getElementById('screen-dashboard');
+            var appNavBar = document.getElementById('app-nav-bar');
+
+            var pct = 0;
+            var interval = setInterval(function() {
+                pct += 5;
+                if (progressBar) progressBar.style.width = pct + '%';
+                if (downloadPct) downloadPct.innerText = pct + '%';
+
+                if (pct === 35 && downloadStatus) downloadStatus.innerText = 'Unpacking weights...';
+                if (pct === 70 && downloadStatus) downloadStatus.innerText = 'Initializing NPU engine...';
+                if (pct === 90 && downloadStatus) downloadStatus.innerText = 'Benchmarking RAM state...';
+
+                if (pct >= 100) {
+                    clearInterval(interval);
+                    if (chipStatus) {
+                        chipStatus.innerText = 'READY';
+                        chipStatus.style.color = '#39ff14';
+                    }
+                    if (downloadStatus) downloadStatus.innerText = 'Local Model Initialized Successfully!';
+                    
+                    setTimeout(function() {
+                        if (screenDownload) screenDownload.className = 'phone-screen-hidden';
+                        if (screenDashboard) screenDashboard.className = 'phone-screen-active';
+                        if (appNavBar) appNavBar.style.display = 'flex';
+                        
+                        var appBarRam = document.getElementById('app-bar-ram');
+                        if (appBarRam) appBarRam.innerText = 'RAM: 7.2GB';
+                        
+                        // Call initial charts rendering if defined in app.js
+                        if (window.initMobileCharts) {
+                            window.initMobileCharts();
+                        }
+                    }, 800);
+                }
+            }, 100);
+        }
+    </script>
+</head>
+<body class="dark-theme">
+
+    <!-- Cinematic Background Orbs -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <!-- 1. Cinematic Opening Screen -->
+    <div id="intro-screen" class="intro-active">
+        <canvas id="stars-canvas"></canvas>
+        <div class="intro-content">
+            <div class="intro-team-block">
+                <div class="team-badge-glowing">iQOO HACKATHON - PROOF OF CONCEPT</div>
+                <h2 class="intro-team-reveal">SUSTAINOVATORS</h2>
+                <div class="team-members-list">
+                    <span class="member-item">Priyadharshan K <span class="badge-leader">Leader</span></span>
+                    <span class="member-divider">•</span>
+                    <span class="member-item">Vijay Manirathinam</span>
+                    <span class="member-divider">•</span>
+                    <span class="member-item">Thulasi Madhava</span>
+                </div>
+            </div>
+            <div class="intro-project-reveal">
+                <h1 class="intro-title">TRUSTROUTE</h1>
+                <p class="intro-subtitle">Dynamic Multi-Agent Edge AI Orchestrator</p>
+                <div class="intro-tagline">"One device. Multiple agents. Intelligent execution."</div>
+                <button id="enter-btn" class="cinematic-btn" onclick="enterApp()">[ ENTER TRUSTROUTE ]</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation (Sticky Header) -->
+    <header class="navbar hidden-on-intro">
+        <div class="logo">
+            <span class="glow-text">SUSTAINOVATOR</span> <span class="logo-divider">|</span> <span class="project-name">TrustRoute (iQOO PoC)</span>
+        </div>
+        <nav class="nav-links">
+            <a href="#problem">Problem</a>
+            <a href="#concept">Concept</a>
+            <a href="#architecture">Architecture</a>
+            <a href="#comparison">Compare Flow</a>
+            <a href="#sim-entrance" class="nav-cta-btn">Live Product</a>
+        </nav>
+        <div class="tagline-badge">iQOO Hackathon 2026</div>
+    </header>
+
+    <!-- Main Content Container -->
+    <div id="main-content" class="hidden-on-intro">
+        
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="badge-hero">🚀 Next-Generation AI Infrastructure</div>
+            <h1 class="hero-title">Intelligent AI. <span class="glow-text">Right Place.</span> Right Model. Right Data.</h1>
+            <p class="hero-subtitle">TrustRoute is a device-physics-aware routing gateway running natively on mobile NPU. It analyzes task complexity, sensitivity, RAM, battery, network, and temperature to orchestrate local open-weight LLMs or offload to secure clouds.</p>
+            <div class="hero-actions">
+                <a href="#sim-entrance" class="glow-btn-hero">Launch Product Simulator</a>
+                <a href="#concept" class="secondary-btn">Explore Concept Map</a>
+            </div>
+        </section>
+
+        <!-- 3. Problem Section -->
+        <section id="problem" class="section-container">
+            <span class="section-tag">The AI Dilemma</span>
+            <h2 class="section-title">AI Is Powerful. But Where Should It Run?</h2>
+            <p class="section-desc">Traditional mobile apps rely blindly on cloud APIs, presenting severe security, resource, and availability risks.</p>
+            
+            <div class="problem-grid">
+                <div class="glass-card problem-card">
+                    <div class="problem-icon text-red">☁️</div>
+                    <h3>Cloud Dependency</h3>
+                    <p>Sensitive data leaves the device. Wastes battery over cellular radios, adds network latency, and builds high recurring API costs.</p>
+                </div>
+                <div class="glass-card problem-card">
+                    <div class="problem-icon text-yellow">⚖️</div>
+                    <h3>Model Mismatch</h3>
+                    <p>Small, trivial tasks use unnecessarily large cloud models, while highly complex tasks may exceed local device capabilities.</p>
+                </div>
+                <div class="glass-card problem-card">
+                    <div class="problem-icon text-red">🔒</div>
+                    <h3>Privacy Leaks</h3>
+                    <p>Unredacted files and patient diagnostics are sent directly to external servers, violating medical confidentiality guidelines.</p>
+                </div>
+                <div class="glass-card problem-card">
+                    <div class="problem-icon text-yellow">🔋</div>
+                    <h3>Device Overhead</h3>
+                    <p>Heavy local execution causes high battery drain, system RAM consumption, and thermal heating, causing CPU throttling.</p>
+                </div>
+            </div>
+
+            <div class="transition-banner">
+                <span>"TrustRoute changes the execution layer."</span>
+            </div>
+        </section>
+
+        <!-- 4. TrustRoute Concept (Animated Flow Diagram) -->
+        <section id="concept" class="section-container">
+            <span class="section-tag">Interactive Flow Map</span>
+            <h2 class="section-title">The TrustRoute Architecture</h2>
+            <p class="section-desc">Click each node below to see the purpose of each layer as data travels through the system.</p>
+
+            <div class="concept-flow-wrapper glass-card">
+                <div class="flow-chart-horizontal">
+                    <div class="flow-node active-flow-node" onclick="showNodeInfo('user')">User Input</div>
+                    <div class="flow-line-connector">➔</div>
+                    <div class="flow-node" onclick="showNodeInfo('router')">TrustRoute</div>
+                    <div class="flow-line-connector">➔</div>
+                    <div class="flow-node" onclick="showNodeInfo('analyzer')">Task Analyzer</div>
+                    <div class="flow-line-connector">➔</div>
+                    <div class="flow-node" onclick="showNodeInfo('planner')">Agent Planner</div>
+                    <div class="flow-line-connector">➔</div>
+                    <div class="flow-node" onclick="showNodeInfo('agents')">Multi-Agents</div>
+                    <div class="flow-line-connector">➔</div>
+                    <div class="flow-node" onclick="showNodeInfo('exec')">Execution</div>
+                    <div class="flow-line-connector">➔</div>
+                    <div class="flow-node" onclick="showNodeInfo('verify')">Verification</div>
+                </div>
+
+                <div class="node-info-display" id="node-info-text">
+                    <strong>Select a layer above.</strong> Click any node to read its functional description and see how it works in the orchestration gateway.
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. How TrustRoute Thinks (Decision Engine) -->
+        <section class="section-container">
+            <span class="section-tag">Decision Matrix</span>
+            <h2 class="section-title">How TrustRoute Thinks</h2>
+            <p class="section-desc">Change the slider parameters below to see the dynamic Local/Cloud/Hybrid routing decision matrix update in real time.</p>
+
+            <div class="dashboard-grid">
+                <!-- Sliders panel -->
+                <div class="glass-card panel-settings">
+                    <h3 class="panel-subtitle">📊 Telemetry & Inputs</h3>
+                    
+                    <div class="control-group">
+                        <label class="control-label">
+                            <span>📡 Network Status</span>
+                            <span id="matrix-net-value" class="badge bg-green">ONLINE</span>
+                        </label>
+                        <div class="toggle-container">
+                            <span class="toggle-label-off">Offline</span>
+                            <label class="switch">
+                                <input type="checkbox" id="matrix-net-toggle" checked>
+                                <span class="slider round"></span>
+                            </label>
+                            <span class="toggle-label-on">Online</span>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label">
+                            <span>🔋 Battery Level</span>
+                            <span id="matrix-battery-value" class="control-val">80%</span>
+                        </label>
+                        <input type="range" id="matrix-battery-slider" min="1" max="100" value="80" class="range-slider">
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label">
+                            <span>🔥 Device Heat</span>
+                            <span id="matrix-temp-value" class="control-val">34&deg;C</span>
+                        </label>
+                        <input type="range" id="matrix-temp-slider" min="15" max="60" value="34" class="range-slider">
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label">
+                            <span>💾 Available RAM</span>
+                            <span id="matrix-ram-value" class="control-val">4.5 GB</span>
+                        </label>
+                        <input type="range" id="matrix-ram-slider" min="500" max="8000" step="100" value="4500" class="range-slider">
+                    </div>
+
+                    <hr class="separator">
+
+                    <div class="control-group">
+                        <label class="control-label">
+                            <span>🛡️ Task Sensitivity</span>
+                            <span id="matrix-sensitivity-value" class="control-val text-yellow">Moderate (5/10)</span>
+                        </label>
+                        <input type="range" id="matrix-sensitivity-slider" min="1" max="10" value="5" class="range-slider">
+                    </div>
+
+                    <div class="control-group">
+                        <label class="control-label">
+                            <span>⚙️ Reasoning Complexity</span>
+                            <span id="matrix-complexity-value" class="control-val text-green">Medium (4/10)</span>
+                        </label>
+                        <input type="range" id="matrix-complexity-slider" min="1" max="10" value="4" class="range-slider">
+                    </div>
+                </div>
+
+                <!-- Routing Visual Display -->
+                <div class="glass-card panel-simulation">
+                    <h3 class="panel-subtitle">⚡ Decision Engine Results</h3>
+                    
+                    <div class="decision-display">
+                        <div class="decision-mode" id="matrix-routing-mode">LOCAL</div>
+                        <div class="decision-model" id="matrix-routing-model">Qwen-2.5-3B-Instruct (Quantized)</div>
+                        <div class="decision-reason" id="matrix-routing-reason">Default local execution active to preserve context privacy.</div>
+                    </div>
+
+                    <!-- Flow Diagram -->
+                    <div class="flow-visualization-box">
+                        <h4 class="flow-box-title">Routing Pipeline Trace:</h4>
+                        <div id="routing-flow-diagram" class="flow-svg-container">
+                            <!-- Visual flow is drawn here dynamically -->
+                            <div class="flow-node-badge cyan">PHONE</div>
+                            <div class="flow-arrow-text">➔</div>
+                            <div class="flow-node-badge">Privacy Agent</div>
+                            <div class="flow-arrow-text">➔</div>
+                            <div class="flow-node-badge text-green">LOCAL GGUF</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Complete Architecture Section -->
+        <section id="architecture" class="section-container">
+            <span class="section-tag">System Map</span>
+            <h2 class="section-title">Complete Pipeline Integration</h2>
+            <p class="section-desc">Hover over or click any layer in the blueprint to discover its core mechanics.</p>
+
+            <div class="architecture-blueprint glass-card">
+                <div class="blueprint-row">
+                    <div class="blueprint-label">User Input Types</div>
+                    <div class="blueprint-block-group">
+                        <div class="blueprint-block" onclick="showBlueprintInfo('Camera Input', 'Runs on-device optical character recognition (OCR) to extract text coordinates from prescriptions and medical reports.')">Camera</div>
+                        <div class="blueprint-block" onclick="showBlueprintInfo('PDF Parser', 'Extracts metadata and structural texts locally from document folders.')">PDF File</div>
+                        <div class="blueprint-block" onclick="showBlueprintInfo('Text Input', 'Raw user chat inputs, general medical questions, or notes.')">Text</div>
+                        <div class="blueprint-block" onclick="showBlueprintInfo('Voice Input', 'Audio wave files converted locally on-device to text transcription.')">Voice</div>
+                    </div>
+                </div>
+                
+                <div class="blueprint-connection-line">↓</div>
+
+                <div class="blueprint-row">
+                    <div class="blueprint-label">Processing Core</div>
+                    <div class="blueprint-block-group">
+                        <div class="blueprint-block block-cyan" onclick="showBlueprintInfo('Input Processor', 'Decodes files and formats raw content buffers.')">Input Processor</div>
+                        <div class="blueprint-block block-cyan" onclick="showBlueprintInfo('Task Analyzer', 'Maps task requirements and reads current telemetry sensors (RAM, Temp, Battery).')">Task Analyzer</div>
+                        <div class="blueprint-block block-cyan" onclick="showBlueprintInfo('Agent Planner', 'Chains required agents (Planner, Privacy, Minimizer, Safety) dynamically.')">Agent Planner</div>
+                    </div>
+                </div>
+
+                <div class="blueprint-connection-line">↓</div>
+
+                <div class="blueprint-row">
+                    <div class="blueprint-label">Multi-Agent Suite</div>
+                    <div class="blueprint-block-group flex-wrap">
+                        <div class="blueprint-block block-dark" onclick="showBlueprintInfo('Orchestrator Agent', 'Acts as the central work splitter and coordinator.')">Orchestrator</div>
+                        <div class="blueprint-block block-dark" onclick="showBlueprintInfo('Directory Surfer Agent', 'Searches database files for matching clinicians and coordinates.')">Directory Surfer</div>
+                        <div class="blueprint-block block-dark" onclick="showBlueprintInfo('Media Extractor Agent', 'Compresses images, filters OCR noise, and tokenizes PII.')">Media Extractor</div>
+                        <div class="blueprint-block block-dark" onclick="showBlueprintInfo('Safety Agent', 'Audits compliance parameters to block diagnostic claims.')">Safety Agent</div>
+                        <div class="blueprint-block block-dark" onclick="showBlueprintInfo('Verification Agent', 'Grants confidence scores and flags hallucinations.')">Verification</div>
+                    </div>
+                </div>
+
+                <div class="blueprint-connection-line">↓</div>
+
+                <div class="blueprint-row">
+                    <div class="blueprint-label">Router Matrix</div>
+                    <div class="blueprint-block-group">
+                        <div class="blueprint-block block-green" onclick="showBlueprintInfo('Local Inference', 'Executes 100% offline inside Termux port on Qwen 3B GGUF.')">Local execution</div>
+                        <div class="blueprint-block block-yellow" onclick="showBlueprintInfo('Hybrid Inference', 'Privacy scrubbed locally first; only sanitized context uploaded to Cloud.')">Hybrid execution</div>
+                        <div class="blueprint-block block-red" onclick="showBlueprintInfo('Cloud Inference', 'Delegates heavy reasoning computations to cloud API if resources are low.')">Cloud execution</div>
+                    </div>
+                </div>
+
+                <div class="node-info-display" id="blueprint-info-text">
+                    <strong>Click any block in the blueprint.</strong> Learn how the pipeline integrates the layers from hardware sensors up to the verified output.
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Enter Finished Product (Gateway Entrance Card) -->
+        <section id="sim-entrance" class="section-container sim-entrance-section">
+            <div class="sim-entrance-card glass-card">
+                <span class="badge-hero text-cyan">Interactive Android Sandbox</span>
+                <h2>Enter the Product Simulation</h2>
+                <p>Run the actual TrustRoute mobile app inside a virtual flagship smartphone frame. Benchmark the local model download, test local/hybrid routing rules, check health analytics, and trigger offline fallbacks.</p>
+                <button id="open-sim-btn" class="glow-btn-hero" onclick="openPhoneSimulator()">ENTER LIVE PRODUCT SIMULATION</button>
+            </div>
+        </section>
+
+        <!-- 22. Open Innovation Story -->
+        <section id="innovation" class="section-container">
+            <span class="section-tag">Modular Middleware</span>
+            <h2 class="section-title">One Architecture. Multiple Domains.</h2>
+            <p class="section-desc">TrustRoute is not built for just one app; it is a reusable AI routing infrastructure layer that can power multiple verticals.</p>
+            
+            <div class="innovation-grid">
+                <div class="glass-card innovation-card">
+                    <div class="domain-icon">🏥</div>
+                    <h4>HealthTech</h4>
+                    <p>Privacy-first personal health intelligence, document analysis, and clinician search routing.</p>
+                </div>
+                <div class="glass-card innovation-card">
+                    <div class="domain-icon">🎓</div>
+                    <h4>Education</h4>
+                    <p>Offline textbook study aids, OCR note summary scanners, and customized tutoring agents.</p>
+                </div>
+                <div class="glass-card innovation-card">
+                    <div class="domain-icon">💼</div>
+                    <h4>Productivity</h4>
+                    <p>Context minimization and email redaction filters to run corporate assistants safely.</p>
+                </div>
+                <div class="glass-card innovation-card">
+                    <div class="domain-icon">💻</div>
+                    <h4>Developer Tools</h4>
+                    <p>Visual observability SDK tracking tokens/sec and physical hardware cost matrices.</p>
+                </div>
+                <div class="glass-card innovation-card">
+                    <div class="domain-icon">🏦</div>
+                    <h4>Fintech</h4>
+                    <p>Local bank statement parsed for expense classification without cloud leaks.</p>
+                </div>
+                <div class="glass-card innovation-card">
+                    <div class="domain-icon">🏠</div>
+                    <h4>Smart Living</h4>
+                    <p>Edge IoT device control with fast response times and offline reliability.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 24. Final Impact Section -->
+        <section class="section-container text-center-impact">
+            <div class="impact-content glass-card">
+                <h2 class="impact-text-main">We don't build another AI app.</h2>
+                <h3 class="impact-text-sub glow-text">We build the intelligence layer that decides how AI should run.</h3>
+                
+                <div class="impact-mantra">
+                    <div class="mantra-item"><span class="text-green">LOCAL</span> when possible.</div>
+                    <div class="mantra-item"><span class="text-cyan">HYBRID</span> when necessary.</div>
+                    <div class="mantra-item"><span class="text-red">CLOUD</span> when beneficial.</div>
+                </div>
+
+                <h1 class="logo-bottom">TRUSTROUTE</h1>
+                <p class="tagline-bottom">"AI. Orchestrated."</p>
+
+                <div class="hero-actions" style="justify-content: center; margin-top: 30px;">
+                    <a href="#sim-entrance" class="glow-btn-hero">Enter Product Simulation</a>
+                    <a href="#problem" class="secondary-btn">Review Problems</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sustainovator Team simple footer -->
+        <section id="team" class="section-container">
+            <h2 class="section-title text-center">Team Sustainovator</h2>
+            <div class="team-grid-simple">
+                <div class="glass-card team-card-simple">
+                    <div class="simple-avatar">PK</div>
+                    <h3>Priyadharshan K</h3>
+                </div>
+                <div class="glass-card team-card-simple">
+                    <div class="simple-avatar">VM</div>
+                    <h3>Vijay Manirathinam</h3>
+                </div>
+                <div class="glass-card team-card-simple">
+                    <div class="simple-avatar">TM</div>
+                    <h3>Thulasi Madhava</h3>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Built with ❤️ by Team Sustainovator. Optimized for Snapdragon Edge NPU stacks.</p>
+        </footer>
+
+    </div>
+
+    <!-- -------------------------------------------------------------
+         VIRTUAL SMARTPHONE SIMULATION CONTAINER
+         (Renders full phone on CTA click)
+         ------------------------------------------------------------- -->
+    <div id="phone-modal" class="phone-modal-inactive">
+        
+        <!-- Background Dimmer Exit -->
+        <div class="modal-overlay-exit" onclick="closePhoneSimulator()">[ EXIT SIMULATOR ]</div>
+
+        <!-- Android Smartphone Frame -->
+        <div class="smartphone-frame">
+            <div class="smartphone-speaker"></div>
+            <div class="smartphone-screen">
+                
+                <!-- Phone App UI Stack -->
+                <div class="phone-app-container">
+
+                    <!-- SCREEN 1: Device Configuration / Onboarding -->
+                    <div id="screen-config" class="phone-screen-active">
+                        <div class="app-header-simple">TrustRoute System Setup</div>
+                        <div class="setup-container">
+                            <p class="setup-intro">Configure your Edge AI flagship smartphone hardware features below:</p>
+                            
+                            <div class="setup-field">
+                                <label>RAM Size:</label>
+                                <select id="setup-ram">
+                                    <option value="8">8 GB RAM</option>
+                                    <option value="12">12 GB RAM</option>
+                                    <option value="16" selected>16 GB RAM</option>
+                                </select>
+                            </div>
+
+                            <div class="setup-field">
+                                <label>Storage Capacity:</label>
+                                <select id="setup-storage">
+                                    <option value="128">128 GB</option>
+                                    <option value="256">256 GB</option>
+                                    <option value="512" selected>512 GB</option>
+                                    <option value="1024">1 TB</option>
+                                </select>
+                            </div>
+
+                            <div class="setup-field">
+                                <label>CPU/NPU Mode:</label>
+                                <select id="setup-cpu">
+                                    <option value="high">High Performance (Performance Core)</option>
+                                    <option value="balanced" selected>Balanced (Mixed Cores)</option>
+                                    <option value="efficiency">Efficiency (Battery Saver Cores)</option>
+                                </select>
+                            </div>
+
+                            <button class="phone-action-btn" onclick="goToRecommendation()">Select Local AI Model</button>
+                        </div>
+                    </div>
+
+                    <!-- SCREEN 2: Local AI Model Recommendation & Spec check -->
+                    <div id="screen-recommendation" class="phone-screen-hidden">
+                        <div class="app-header-simple">Local AI Model Setup</div>
+                        <div class="setup-container">
+                            <h4 class="recommendation-title">Recommended Local Model:</h4>
+                            <div class="recommendation-badge" id="recommended-model-name">Qwen-2.5-3B-Instruct (Quantized)</div>
+
+                            <div class="model-stats-box">
+                                <div class="stat-row">
+                                    <span>Model Size:</span>
+                                    <strong id="rec-model-size">4.2 GB</strong>
+                                </div>
+                                <div class="stat-row">
+                                    <span>Inference Speed:</span>
+                                    <strong id="rec-model-speed">18 tokens/sec</strong>
+                                </div>
+                                <div class="stat-row">
+                                    <span>Expected RAM:</span>
+                                    <strong id="rec-model-ram">5.2 GB</strong>
+                                </div>
+                                <div class="stat-row">
+                                    <span>Quantization:</span>
+                                    <strong>4-Bit GGUF</strong>
+                                </div>
+                            </div>
+
+                            <button class="phone-action-btn" id="download-model-btn" onclick="startModelDownload()">DOWNLOAD LOCAL MODEL</button>
+                        </div>
+                    </div>
+
+                    <!-- SCREEN 3: Model Download Simulation -->
+                    <div id="screen-download" class="phone-screen-hidden">
+                        <div class="app-header-simple">Downloading Model...</div>
+                        <div class="setup-container download-center">
+                            <div class="download-spinner-box">
+                                <div class="download-spinner"></div>
+                                <div class="download-pct" id="download-pct-value">0%</div>
+                            </div>
+                            <p class="download-status-txt" id="download-status">Downloading weight matrices...</p>
+                            
+                            <div class="progress-bar-outline">
+                                <div class="progress-bar-fill bg-cyan" id="model-download-progress" style="width: 0%;"></div>
+                            </div>
+
+                            <div class="model-chip-visual">
+                                <div class="chip-label">Snapdragon NPU</div>
+                                <div class="chip-status-glowing" id="chip-status">BUSY</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SCREEN 4: Main Control Center & Dashboard -->
+                    <div id="screen-dashboard" class="phone-screen-hidden">
+                        
+                        <!-- Top status bar -->
+                        <div class="app-telemetry-bar">
+                            <div class="telemetry-status-item">🟢 LOCAL READY</div>
+                            <div class="telemetry-status-item" id="app-bar-ram">RAM: 7.2GB</div>
+                            <div class="telemetry-status-item" id="app-bar-temp">34&deg;C</div>
+                            <div class="telemetry-status-item" id="app-bar-net">ONLINE</div>
+                        </div>
+
+                        <!-- Main Chat Layout view -->
+                        <div class="app-chat-viewport" id="chat-viewport">
+                            <div class="chat-bubble assistant">
+                                <strong>TrustRoute Orchestrator:</strong> Welcome! I am running locally on your device. How can I help you? Choose one of the diagnostics presets below or upload a report.
+                            </div>
+                        </div>
+
+                        <!-- Agent thinking trace popover -->
+                        <div class="chat-thinking-box hidden" id="chat-thinking-box">
+                            <div class="thinking-title">🛠️ TRUSTROUTE IS THINKING...</div>
+                            <div class="thinking-step" id="step-task">1. Task Analyzer ➔ <span class="badge-waiting">WAITING</span></div>
+                            <div class="thinking-step" id="step-orchestrator">2. OrchestratorAgent ➔ <span class="badge-waiting">WAITING</span></div>
+                            <div class="thinking-step" id="step-extractor">3. MediaExtractorAgent ➔ <span class="badge-waiting">WAITING</span></div>
+                            <div class="thinking-step" id="step-surfer">4. DirectorySurferAgent ➔ <span class="badge-waiting">WAITING</span></div>
+                            <div class="thinking-step" id="step-routing">5. Routing Engine ➔ <span class="badge-waiting">WAITING</span></div>
+                            <div class="thinking-step" id="step-reasoning">6. ReasoningAgent ➔ <span class="badge-waiting">WAITING</span></div>
+                            <div class="thinking-step" id="step-safety">7. Safety Agent ➔ <span class="badge-waiting">WAITING</span></div>
+                            <div class="thinking-step" id="step-verification">8. Verification Agent ➔ <span class="badge-waiting">WAITING</span></div>
+                        </div>
+
+                        <!-- Preset triggers -->
+                        <div class="app-presets-group">
+                            <button class="app-preset-btn" onclick="triggerAppPreset(1)">📋 Offline Rx OCR</button>
+                            <button class="app-preset-btn" onclick="triggerAppPreset(2)">🔋 Low Battery Offload</button>
+                            <button class="app-preset-btn" onclick="triggerAppPreset(3)">🩺 Dr Directory Surf</button>
+                            <button class="app-preset-btn" onclick="triggerAppPreset(4)">🔥 Thermal Fallback</button>
+                        </div>
+
+                        <!-- Chat entry area -->
+                        <div class="app-chat-input-box">
+                            <input type="text" id="app-chat-input" placeholder="Type clinical parameters or questions...">
+                            <button id="app-send-btn" onclick="triggerCustomAppQuery()">Send</button>
+                        </div>
+                    </div>
+
+                    <!-- SCREEN 5: Health Trends Dashboard (Tab 2) -->
+                    <div id="screen-health" class="phone-screen-hidden">
+                        <div class="app-header-tab">TrustHealth Timeline</div>
+                        <div class="tab-scroll-container">
+                            <p class="tab-desc">Clinical observations and graph parameters mapped over your last 3 health logs.</p>
+                            
+                            <div class="mobile-chart-box">
+                                <svg id="mobileFallbackSvg" viewBox="0 0 300 130" style="width: 100%; height: 100%; display: block;">
+                                    <!-- Grid Lines -->
+                                    <line x1="20" y1="10" x2="280" y2="10" stroke="rgba(255,255,255,0.03)" stroke-width="0.5"/>
+                                    <line x1="20" y1="40" x2="280" y2="40" stroke="rgba(255,255,255,0.03)" stroke-width="0.5"/>
+                                    <line x1="20" y1="70" x2="280" y2="70" stroke="rgba(255,255,255,0.03)" stroke-width="0.5"/>
+                                    <line x1="20" y1="100" x2="280" y2="100" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+                                    
+                                    <!-- Line Path (Simulating Hemoglobin: 12.8 -> 11.2 -> 9.2) -->
+                                    <path id="fallback-svg-path" d="M 50 30 L 150 60 L 250 100" fill="none" stroke="#00f2fe" stroke-width="2.5" />
+                                    
+                                    <!-- Area Fill -->
+                                    <path id="fallback-svg-area" d="M 50 30 L 150 60 L 250 100 L 250 100 L 50 100 Z" fill="rgba(0, 242, 254, 0.08)" />
+                                    
+                                    <!-- Data Points -->
+                                    <circle cx="50" cy="30" r="4" fill="#00f2fe" />
+                                    <circle cx="150" cy="60" r="4" fill="#00f2fe" />
+                                    <circle id="fallback-svg-node-low" cx="250" cy="100" r="4" fill="#ef4444" />
+                                    
+                                    <!-- Labels -->
+                                    <text x="50" y="116" fill="#94a3b8" font-size="8" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif">Jan Log</text>
+                                    <text x="150" y="116" fill="#94a3b8" font-size="8" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif">Apr Log</text>
+                                    <text id="fallback-svg-label-oct" x="250" y="116" fill="#94a3b8" font-size="8" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif">Jul Log</text>
+                                    
+                                    <!-- Values -->
+                                    <text x="50" y="20" fill="#00f2fe" font-size="8" font-weight="700" text-anchor="middle" font-family="'JetBrains Mono', monospace">12.8</text>
+                                    <text x="150" y="50" fill="#00f2fe" font-size="8" font-weight="700" text-anchor="middle" font-family="'JetBrains Mono', monospace">11.2</text>
+                                    <text id="fallback-svg-val-oct" x="250" y="90" fill="#ef4444" font-size="8" font-weight="700" text-anchor="middle" font-family="'JetBrains Mono', monospace">9.2</text>
+                                </svg>
+                                <canvas id="mobileTrendChart" style="display: none;"></canvas>
+                            </div>
+
+                            <div class="mobile-parameter-list">
+                                <div class="param-row-mobile">
+                                    <span>Hemoglobin</span>
+                                    <span class="text-red font-bold" id="hb-val-mobile">9.2 g/dL</span>
+                                </div>
+                                <div class="param-row-mobile">
+                                    <span>Blood Glucose</span>
+                                    <span class="text-green font-bold">90 mg/dL</span>
+                                </div>
+                                <div class="param-row-mobile">
+                                    <span>Vitamin D3</span>
+                                    <span class="text-red font-bold" id="vit-val-mobile">18 ng/mL</span>
+                                </div>
+                            </div>
+
+                            <div class="mobile-diagnosis-alert">
+                                <strong>⚠️ Clinical Observational Note:</strong>
+                                <p id="diag-note-mobile">The patient exhibits Anemic indices (downward Hemoglobin trend) and Vitamin D3 deficiency. Please consult a qualified practitioner. Not a medical diagnosis.</p>
+                            </div>
+
+                            <button class="phone-action-btn-small" id="mobile-add-btn" onclick="addMobileReport()">➕ Simulate Next Report Upload</button>
+                        </div>
+                    </div>
+
+                    <!-- SCREEN 6: Fitness Activity Panel (Tab 3) -->
+                    <div id="screen-fitness" class="phone-screen-hidden">
+                        <div class="app-header-tab">Fitness Core Tracker</div>
+                        <div class="tab-scroll-container">
+                            
+                            <!-- Search/wearable status -->
+                            <div class="wearable-connection-box" id="wearable-connection-box">
+                                <span id="wearable-status-label">Watch Disconnected</span>
+                                <button class="wearable-pair-btn" id="pair-watch-btn" onclick="pairWearableWatch()">Pair Watch</button>
+                            </div>
+
+                            <div class="mobile-fitness-grid">
+                                <div class="fitness-stat-card">
+                                    <h5>Step Count</h5>
+                                    <h3 id="mobile-steps-val">6,842</h3>
+                                    <p>Target: 10,000</p>
+                                </div>
+                                <div class="fitness-stat-card">
+                                    <h5>Calories</h5>
+                                    <h3 id="mobile-cal-val">420</h3>
+                                    <p>Target: 600 kcal</p>
+                                </div>
+                                <div class="fitness-stat-card">
+                                    <h5>Heart Rate</h5>
+                                    <h3 id="mobile-hr-val">72 BPM</h3>
+                                    <p>Target: 60-100</p>
+                                </div>
+                            </div>
+
+                            <!-- Suggestion box -->
+                            <div class="fitness-suggestions">
+                                <strong>🏃 Fitness Coach Agent:</strong>
+                                <p id="fitness-coach-advice">You have completed 68% of today's target steps. Keep going! Let's take a 10-minute walk.</p>
+                            </div>
+
+                            <div class="fitness-targets-edit">
+                                <h5>Set Daily Goals:</h5>
+                                <div class="target-field-row">
+                                    <label>Steps:</label>
+                                    <input type="number" id="target-steps-input" value="10000" onchange="updateFitnessTargets()">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SCREEN 7: Device Monitor (Tab 4) -->
+                    <div id="screen-device" class="phone-screen-hidden">
+                        <div class="app-header-tab">Edge AI Diagnostics</div>
+                        <div class="tab-scroll-container">
+                            
+                            <div class="diagnostics-metric-box">
+                                <div class="diag-stat">
+                                    <span>CPU Load:</span>
+                                    <strong id="diag-cpu">42%</strong>
+                                </div>
+                                <div class="diag-stat">
+                                    <span>GPU Load:</span>
+                                    <strong id="diag-gpu">31%</strong>
+                                </div>
+                                <div class="diag-stat">
+                                    <span>RAM Footprint:</span>
+                                    <strong id="diag-ram">7.2 / 16 GB</strong>
+                                </div>
+                                <div class="diag-stat">
+                                    <span>System Temp:</span>
+                                    <strong id="diag-temp">32&deg;C</strong>
+                                </div>
+                                <div class="diag-stat">
+                                    <span>Inference Speed:</span>
+                                    <strong id="diag-tokens">18 tok/sec</strong>
+                                </div>
+                            </div>
+
+                            <!-- Interactive Telemetry controls inside App -->
+                            <div class="dev-controls-box">
+                                <h5>🛠️ Developer Options (Simulate Physics):</h5>
+                                
+                                <div class="dev-field-row">
+                                    <label>Battery Capacity:</label>
+                                    <select id="dev-battery" onchange="updateDevTelemetry()">
+                                        <option value="80" selected>Normal (80%)</option>
+                                        <option value="40">Low (40%)</option>
+                                        <option value="12">Critical (12%)</option>
+                                    </select>
+                                </div>
+
+                                <div class="dev-field-row">
+                                    <label>Thermal Temp:</label>
+                                    <select id="dev-temp" onchange="updateDevTelemetry()">
+                                        <option value="32" selected>Normal (32&deg;C)</option>
+                                        <option value="42">Warm (42&deg;C)</option>
+                                        <option value="48">Overheating (48&deg;C)</option>
+                                    </select>
+                                </div>
+
+                                <div class="dev-field-row">
+                                    <label>Network Link:</label>
+                                    <select id="dev-network" onchange="updateDevTelemetry()">
+                                        <option value="online" selected>Online (5G)</option>
+                                        <option value="offline">Offline (Airplane Mode)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="local-inference-graph-box">
+                                <h5>📊 Real-Time Tokens Generation Speed</h5>
+                                <div class="chart-wrapper" style="height: 120px;">
+                                    <svg id="deviceFallbackSvg" viewBox="0 0 300 90" style="width: 100%; height: 100%; display: block;">
+                                        <!-- Grid Lines -->
+                                        <line x1="20" y1="10" x2="280" y2="10" stroke="rgba(255,255,255,0.03)" stroke-width="0.5"/>
+                                        <line x1="20" y1="40" x2="280" y2="40" stroke="rgba(255,255,255,0.03)" stroke-width="0.5"/>
+                                        <line x1="20" y1="70" x2="280" y2="70" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+                                        
+                                        <!-- Bars -->
+                                        <rect x="30" y="60" width="26" height="10" rx="3" fill="rgba(57, 255, 20, 0.2)" stroke="#39ff14" stroke-width="1" />
+                                        <rect x="80" y="20" width="26" height="50" rx="3" fill="rgba(57, 255, 20, 0.2)" stroke="#39ff14" stroke-width="1" />
+                                        <rect x="130" y="18" width="26" height="52" rx="3" fill="rgba(57, 255, 20, 0.2)" stroke="#39ff14" stroke-width="1" />
+                                        <rect x="180" y="20" width="26" height="50" rx="3" fill="rgba(57, 255, 20, 0.2)" stroke="#39ff14" stroke-width="1" />
+                                        <rect x="230" y="19" width="26" height="51" rx="3" fill="rgba(57, 255, 20, 0.2)" stroke="#39ff14" stroke-width="1" />
+                                        
+                                        <!-- Labels -->
+                                        <text x="43" y="85" fill="#94a3b8" font-size="7" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif">Tok 1</text>
+                                        <text x="93" y="85" fill="#94a3b8" font-size="7" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif">Tok 10</text>
+                                        <text x="143" y="85" fill="#94a3b8" font-size="7" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif">Tok 20</text>
+                                        <text x="193" y="85" fill="#94a3b8" font-size="7" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif">Tok 50</text>
+                                        <text x="243" y="85" fill="#94a3b8" font-size="7" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif">Tok 100</text>
+                                        
+                                        <!-- Speeds -->
+                                        <text x="43" y="55" fill="#39ff14" font-size="7" font-weight="700" text-anchor="middle" font-family="'JetBrains Mono', monospace">4.2</text>
+                                        <text x="93" y="15" fill="#39ff14" font-size="7" font-weight="700" text-anchor="middle" font-family="'JetBrains Mono', monospace">18.1</text>
+                                        <text x="143" y="13" fill="#39ff14" font-size="7" font-weight="700" text-anchor="middle" font-family="'JetBrains Mono', monospace">18.3</text>
+                                        <text x="193" y="15" fill="#39ff14" font-size="7" font-weight="700" text-anchor="middle" font-family="'JetBrains Mono', monospace">18.0</text>
+                                        <text x="243" y="14" fill="#39ff14" font-size="7" font-weight="700" text-anchor="middle" font-family="'JetBrains Mono', monospace">18.2</text>
+                                    </svg>
+                                    <canvas id="inferenceSpeedChart" style="display: none;"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="diagnostics-mode-box">
+                                <h5>Why did TrustRoute choose local AI?</h5>
+                                <ul class="diag-checklist">
+                                    <li>🔒 Sensitivity status: <strong class="text-green" id="dev-rule-sensitive">SAFE ON DEVICE</strong></li>
+                                    <li>⚡ Processing power: <strong class="text-green" id="dev-rule-power">OPTIMAL</strong></li>
+                                    <li>🔋 Battery health: <strong class="text-green" id="dev-rule-battery">SUFFICIENT</strong></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Screen 8: Doctor details / directory surfing -->
+                    <div id="screen-doctors" class="phone-screen-hidden">
+                        <div class="app-header-simple">Doctor & Specialist Surf</div>
+                        <div class="tab-scroll-container">
+                            <p class="tab-desc text-red font-bold" style="font-size: 8px; margin-bottom: 12px; text-transform: uppercase;">⚠️ FOR SIMULATION PURPOSES ONLY</p>
+                            <h4 class="dr-title-main">Found Nearby Specialists:</h4>
+                            
+                            <div class="dr-card">
+                                <div class="dr-icon">👨‍⚕️</div>
+                                <div class="dr-info">
+                                    <h5>Dr. Arvind Kumar</h5>
+                                    <p>Cardiology Specialists (Distance: 1.2 km)</p>
+                                    <p class="dr-phone">📞 +91 98450 12345 <span style="font-size: 8px; color: var(--accent-yellow); font-weight: normal;">(Simulation Only)</span></p>
+                                    <p class="dr-addr">Fortis Hospital, Bannerghatta Road, Bangalore</p>
+                                    <button class="dr-book-btn" onclick="alert('Appointment booking request sent successfully!')">Book Appointment</button>
+                                </div>
+                            </div>
+
+                            <div class="dr-card">
+                                <div class="dr-icon">👩‍⚕️</div>
+                                <div class="dr-info">
+                                    <h5>Dr. Meera Kapoor</h5>
+                                    <p>Endocrinologist (Distance: 2.8 km)</p>
+                                    <p class="dr-phone">📞 +91 98801 92837 <span style="font-size: 8px; color: var(--accent-yellow); font-weight: normal;">(Simulation Only)</span></p>
+                                    <p class="dr-addr">Narayana Health, HSR Layout, Bangalore</p>
+                                    <button class="dr-book-btn" onclick="alert('Appointment booking request sent successfully!')">Book Appointment</button>
+                                </div>
+                            </div>
+
+                            <button class="phone-action-btn-small" onclick="goBackToDashboard()" style="margin-top: 16px;">Back to Dashboard</button>
+                        </div>
+                    </div>
+
+                    <!-- App Bottom Navigation Bar -->
+                    <div class="app-navigation-bar" id="app-nav-bar" style="display: none;">
+                        <div class="nav-item nav-active" onclick="switchPhoneScreen('dashboard', this)">
+                            <span class="nav-icon">💬</span>
+                            <span>Chat</span>
+                        </div>
+                        <div class="nav-item" onclick="switchPhoneScreen('health', this)">
+                            <span class="nav-icon">📊</span>
+                            <span>Health</span>
+                        </div>
+                        <div class="nav-item" onclick="switchPhoneScreen('fitness', this)">
+                            <span class="nav-icon">🏃</span>
+                            <span>Fitness</span>
+                        </div>
+                        <div class="nav-item" onclick="switchPhoneScreen('device', this)">
+                            <span class="nav-icon">⚙️</span>
+                            <span>Device</span>
+                        </div>
+                        <div class="nav-item" onclick="closePhoneSimulator()" style="color: #ef4444;">
+                            <span class="nav-icon">✕</span>
+                            <span>Exit</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Smartwatch visual simulation popup overlay -->
+    <div id="watch-modal" class="watch-modal-inactive">
+        <div class="smartwatch-frame">
+            <div class="smartwatch-screen">
+                <div class="watch-spinner" id="watch-spinner"></div>
+                <h4 id="watch-connecting-label">Pairing wearable watch...</h4>
+                <p id="watch-device-id">SustainoBand V1</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
